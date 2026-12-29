@@ -1,9 +1,9 @@
 {
-  "title": "All-period contact reduction and measure zero of periodic trajectories for C^2 Euclidean billiards in dimensions three and higher",
+  "title": "Periodic trajectory nullity and sharp two-term Dirichlet and Neumann Weyl laws for C² Euclidean billiards in dimensions d ≥ 3",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,13 +14,16 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "In dimension d ≥ 3, a positive-measure family of regular q-periodic rays in a Euclidean billiard with C² boundary would give a word of real formal reflections acting identically on oriented lines with strictly positive action. We prove a contact identity for every prefix of the word, with no restriction on the number or nullities of deficient pairs of impacts. The key step controls the derivative of the terminal shape operator on a single vector without differentiating curvature on the wall. The formal path theorem of Peng and Wu then gives measure zero for every finite period. Independently of that theorem, we realize the obstruction at one infinitely flat return on a bounded connected smooth table, determine the dimension threshold for an odd-period rank pattern, and prove nullity when at most one impact lies outside a countable union of algebraic patches satisfying a condition at infinity.",
+  "description": "<p>For bounded Euclidean domains in dimensions d ≥ 3 with C² boundary, the set of periodic billiard trajectories has zero collision measure and zero interior phase volume. The ordinary Dirichlet and Neumann counting functions at frequency R have second terms −c<sub>d−1</sub>|∂Ω|R<sup>d−1</sup>/4 and +c<sub>d−1</sub>|∂Ω|R<sup>d−1</sup>/4, respectively, with remainders o(R<sup>d−1</sup>). Here c<sub>j</sub> is the volume of the Euclidean unit ball in dimension j divided by (2π)<sup>j</sup>. Both conclusions hold on bounded Lipschitz domains with relatively open C<sup>1,1</sup> boundary neighborhoods at surface-almost every point.</p><p>The proof now includes the formal zero-action theorem and the two sharp counting laws. It treats signed flights, retains the central two-jets, controls the full image of variations of the terminal shape operator, and propagates a single filtered packet through transverse reflections in a doubled Lipschitz metric. The descent of square classes uses a quadratic refinement over the original tower.</p><p>Former titles in this series were <i>All-period contact reduction and measure zero of periodic trajectories for C² Euclidean billiards in all dimensions</i> (v1.0.0) and <i>All-period contact reduction and measure zero of periodic trajectories for C² Euclidean billiards in dimensions three and higher</i> (v1.0.1). Both manuscripts treated d ≥ 3.</p>",
   "keywords": [
     "Euclidean billiards",
     "Ivrii conjecture",
     "periodic trajectories",
     "contact geometry",
-    "formal power series"
+    "formal power series",
+    "two-term Weyl law",
+    "Dirichlet and Neumann Laplacians",
+    "Lipschitz domains"
   ],
   "related_identifiers": [
     {

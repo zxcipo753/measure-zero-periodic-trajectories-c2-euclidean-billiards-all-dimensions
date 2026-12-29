@@ -1,45 +1,56 @@
-# All-period contact reduction and measure zero of periodic trajectories for $C^2$ Euclidean billiards in dimensions three and higher
+# Periodic trajectory nullity and sharp two-term Dirichlet and Neumann Weyl laws for $C^2$ Euclidean billiards in dimensions $d \ge 3$
 
-[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026
+[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026 · **v2.0.0**
 
-[Archived article v1.0.0](https://doi.org/10.5281/zenodo.25740163) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25738844)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Zenodo series DOI](https://doi.org/10.5281/zenodo.25738844)
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py)
+For a bounded Euclidean domain in dimension $d\ge3$ with $C^2$ boundary, the union of regular periodic trajectories has zero section measure and zero interior phase volume. The same conclusion and both counting laws below hold for a bounded Lipschitz domain whose boundary has relatively open $C^{1,1}$ neighborhoods outside a surface-null set.
 
-The paper treats regular specular billiards on bounded Euclidean tables in dimensions $d\ge 3$. Every finite period $q\ge 2$ is allowed, including multiples of a smaller least period.
+Let $N_B(R)$ count eigenvalues at most $R^2$ with multiplicities, for $B=D$ (Dirichlet) or $B=N$ (Neumann). With $c_j=|\mathbb B^j|/(2\pi)^j$,
 
-## Results and dependencies
+$$
+N_B(R)=c_d|\Omega|R^d+\epsilon_B\frac{c_{d-1}}4|\partial\Omega|R^{d-1}+o(R^{d-1}),
+\qquad \epsilon_D=-1,\quad\epsilon_N=1.
+$$
 
-**Theorem 1** converts a positive-measure family of returns on $C^2$ walls into an identity on all $2d-2$ oriented-line parameters in real formal hypersurface graphs, with strictly positive central action. It proves a contact identity at every cut of the reflection word, without bounds on the number or nullities of deficient pairs.
+The strict cutoff has the same expansion. Measurable agreement with countably many $C^2$ graphs alone gives the dynamical conclusion in §25. The local spectral proof uses open regular neighborhoods. The planar pure $C^2$ case, general $C^{1,\alpha}$ walls with $0<\alpha<1$, arbitrary Lipschitz walls and curved manifolds are outside the scope of the proof.
 
-**Corollary 1** combines Theorem 1 with Theorem B (the formal path theorem, pp. 2–3) of Qian Peng and Peiwei Wu, [*Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards*](https://doi.org/10.5281/zenodo.25514663) ([source](https://github.com/zxcipo753/ivrii-conjecture-smooth-euclidean-billiards)). That preprint supplies the zero-action assertion. The corollary gives measure zero on the collision section and in the interior unit phase space. The paper makes no claim about general two-term Weyl asymptotics for rough boundaries.
+## Reading guide
 
-The proofs of Theorems 1–4 are self-contained apart from classical results. Only Corollary 1 uses the formal path theorem.
+- **§§0–8** give the comparison with previous results and the measured contact reduction for every starting cut. Equations (28)–(30) control the full image of terminal shape variations using coefficient derivations. The construction allows nonzero signed flights and retains the central two-jets.
+- **§§9–18** prove the formal zero-action obstruction inside the paper. The one-marked-root lemma in §17.1 requires a refinement over the original tower. Section 17.4 explains the two different bases for descent at a repeated cubic. Positive flights force positive action, ruling out a positive-measure family of physical returns.
+- **§§19–25** compute the collar contribution, propagate one filtered packet through a doubled Lipschitz chart in (81)–(82), remove smoothing and extend the proof to the stated Lipschitz class.
+- **Appendices A–C** give the smooth realization, the sharp odd-cycle rank obstruction and a direct proof for one unrestricted visit among algebraic patches satisfying a condition at infinity.
 
-- **Theorem 2** realizes the obstruction at a single infinitely flat regular return on a bounded connected smooth table in the same dimension and period.
-- **Theorem 3** proves a sharp odd-period rank obstruction. For seven impacts, simultaneous deficiency of all seven distance-three pairs is a null pattern in dimension three. In every dimension at least four it occurs at a primitive orbit with identity first differential. This realization concerns only the first derivative.
-- **Theorem 4** proves nullity with at most one unrestricted visit. All other visits lie on regular loci from a countable list of real irreducible algebraic hypersurfaces whose highest homogeneous parts are not divisible over the complex numbers by the squared Euclidean norm. Polynomial graph patches satisfy the condition.
+## Earlier results and titles
 
-## Reproduction
+The contact theorem and [formal path Theorem B](https://doi.org/10.5281/zenodo.25514663) already yield periodic nullity for $C^2$ walls in the stated dimensions. On open $C^{1,1}$ patches, Whitney restriction supplies the comparison graphs and differentiability of the slope gives the required expansion in quadratic mean. The earlier word argument therefore also supplies the nullity needed for [rough-wall Theorem 2](https://doi.org/10.5281/zenodo.25670360), or for Theorem 3 in either the [matched-contact paper](https://doi.org/10.5281/zenodo.25691594) or the [averaged-reflection paper](https://doi.org/10.5281/zenodo.25699131). Section 0 spells out this overlap. The present treatment proves the implications together without using any of those preprints as a theorem premise.
 
-Run from the repository root with Tectonic and Python 3.8 or later.
+The two earlier deposits appeared under the following titles. Both treated $d\ge3$.
 
-```sh
-tectonic main.tex
+- [10.5281/zenodo.25738845](https://doi.org/10.5281/zenodo.25738845) — *All-period contact reduction and measure zero of periodic trajectories for $C^2$ Euclidean billiards in all dimensions*
+- [10.5281/zenodo.25740163](https://doi.org/10.5281/zenodo.25740163) — *All-period contact reduction and measure zero of periodic trajectories for $C^2$ Euclidean billiards in dimensions three and higher*
+
+## Reproduction and scope
+
+Run from the repository root with Python 3.8 or later and Tectonic. Verify the distributed files before rebuilding the PDF. The manifest excludes itself, Git metadata and the deposit metadata.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
 OMP_NUM_THREADS=1 python3 -B verify.py
-```
+tectonic main.tex
+~~~
 
-The deterministic script uses only the Python standard library. Its nine groups test finite identities and examples. They do not prove the general theorems or check the companion proof.
+The script uses only the Python standard library. It checks finite identities and examples. It cannot certify the measure arguments, the field or specialization proofs, propagation or an asymptotic limit.
 
-- The **16,896 masks enumerated** by `rank_patterns` cover every assignment of deficient nonconsecutive pairs at periods six and seven. The table groups the masks satisfying each restriction by the minimum number of omissions over all starting cuts.
-- The **83,506 crossing incidences** in `order_checks` count crossing pairs within bit assignments on two through five labels. One assignment can contribute several pairs.
-- The **514 bit flips** in `switch_check` cover both initial bits in 256 parallel examples and one nonparallel example with explicit tangential vectors. These checks use the scalar identities from the proof.
+| Test family | What is checked |
+| --- | --- |
+| Optical variations | Moving pencils, paired errors and a shortest deficient interval, including the five proper determinants |
+| Contact identities | Abstract tensors, shape projections, angular derivatives and the flip identities **after** substituting the endpoint scaling |
+| Order | 28,968 assignments with crossings and 83,506 crossing incidences, two different counts on two through five labels |
+| Rank patterns | All binary deficiency graphs for periods 3 through 8 with adjacent pairs full, plus the restricted histograms for periods 6 and 7 |
+| Formal paths | Plane branches, small-degree discriminants, quadric transport, signed returns, frame identities and the signed-permutation example in §17.1 |
+| Appendices | Twisted Jacobi recurrences, determinant signs and truncated lifts over a finite field |
+| Cube of side $\pi$ | Exact integer counts at $R=64,128,256,512$ and a numerical comparison of the normalized remainders with $\mp3\pi/8$ |
 
-| Period | Restriction on pairs two flights apart | Masks | Counts for 0, 1, 2, … omissions |
-| --- | --- | ---: | --- |
-| 6 | At least one has full rank | 504 | 1, 33, 239, 231 |
-| 7 | All have full rank | 128 | 1, 14, 56, 56, 1 |
-
-The other groups cover moving pencils, abstract tensors, shape matrices, twisted Jacobi recurrences, determinant signs and truncated lifts over a finite field.
-
-Before rebuilding the PDF, run `shasum -a 256 -c SHA256SUMS.txt` to verify the source, PDF, script, README and citation file. The manifest excludes `.zenodo.json` and itself.
+The period-eight graph test flags 168 of 1,048,576 configurations at the initial cut. Each has a safe recut. Section 6.3 proves the all-cuts theorem, including the original cut.
