@@ -1,0 +1,32 @@
+{
+  "title": "All-period contact reduction and measure zero of periodic trajectories for C^2 Euclidean billiards in all dimensions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "In dimension d ≥ 3, a positive-measure family of regular q-periodic rays in a Euclidean billiard with C² boundary would give a word of real formal reflections acting identically on oriented lines with strictly positive action. We prove a contact identity for every prefix of the word, with no restriction on the number or nullities of deficient pairs of impacts. The key step controls the derivative of the terminal shape operator on a single vector without differentiating curvature on the wall. The formal path theorem of Peng and Wu then gives measure zero for every finite period. Independently of that theorem, we realize the obstruction at one infinitely flat return on a bounded connected smooth table, determine the dimension threshold for an odd-period rank pattern, and prove nullity when at most one impact lies outside a countable union of algebraic patches satisfying a condition at infinity.",
+  "keywords": [
+    "Euclidean billiards",
+    "Ivrii conjecture",
+    "periodic trajectories",
+    "contact geometry",
+    "formal power series"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/measure-zero-periodic-trajectories-c2-euclidean-billiards-all-dimensions",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

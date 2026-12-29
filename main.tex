@@ -1,0 +1,1956 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={All-period contact reduction and measure zero of periodic trajectories for C2 Euclidean billiards in all dimensions},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{All-period contact reduction and measure zero of periodic trajectories for \(C^2\) Euclidean billiards in all dimensions}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In dimension \(d\ge3\), a positive-measure family of regular \(q\)-periodic rays in a Euclidean billiard with \(C^2\) boundary would give a word of real formal reflections acting identically on oriented lines with strictly positive action. We prove a contact identity for every prefix of the word, with no restriction on the number or nullities of deficient pairs of impacts. The key step controls the derivative of the terminal shape operator on a single vector without differentiating curvature on the wall. The formal path theorem of Peng and Wu then gives measure zero for every finite period. Independently of that theorem, we realize the obstruction at one infinitely flat return on a bounded connected smooth table, determine the dimension threshold for an odd-period rank pattern, and prove nullity when at most one impact lies outside a countable union of algebraic patches satisfying a condition at infinity.
+\end{abstract}
+
+\section{Periodic rays and contact forms}
+
+Let \(\mathcal B\) be the specular collision map of a bounded open set
+\(\Omega\subset\mathbb R^d\) with \(C^2\) boundary. Could a set of
+positive phase volume return to its initial state after exactly \(q\)
+applications of \(\mathcal B\)? We allow a smaller least period. We count regular
+rays, with positive open flights in the domain and transverse impacts.
+On the outgoing unit section the measure is
+\( |n(P)\cdot u|\,d\sigma(P)\,d\omega(u)\), with surface measures on
+the boundary and unit sphere. In the interior it is \(dx\,d\omega(u)\).
+We address the dynamical hypothesis in Ivrii's spectral theorem
+\cite{Ivrii}. We make no claim here about general two-term Weyl
+asymptotics at rough boundaries.
+
+At a density point of the fixed set of a given iterate the differential of the
+return is the identity. The difficulty is that positions widely
+separated along the ray may fail to be independent coordinates.
+Varying the initial direction at a fixed impact can leave a second
+impact stationary to first order. Such focusing couples the two
+walls precisely where an argument by independent variations would
+need to separate them.
+
+\subsection{Context and the regularity issue}
+For three impacts Vorobets \cite{Vor} proved nullity in arbitrary
+dimension. In the plane Glutsyuk and Kudryashov \cite{GK} treated
+four impacts for piecewise \(C^4\) walls by a reduction to local analytic billiards.
+Glutsyuk \cite{Gl} used isotropic directions for odd periods on
+algebraic planar mirrors avoiding the two isotropic points at infinity.
+The argument of Appendix~E treats both parities in higher dimension,
+where the null directions form an irreducible quadric.
+
+For smooth walls the formal path theorem of Peng and Wu \cite{PW}
+applies to the Taylor series of the individual reflections.
+For finite regularity, Wu and Peng \cite{Uniform} give a dimension-dependent
+bound under five formal-optics hypotheses, including the threshold
+\(C^2\) in the plane, and treat \(C^2\) returns without focal pairs
+under the formal path theorem. Their subsequent argument
+\cite{Matched} handles arbitrary focusing when the walls admit
+countably many third-order comparison pieces, in particular at
+\(C^{2,1}\) regularity. A continuous Hessian alone supplies no such
+third derivative. We use the separation of products and the lifting
+of individual derivations developed in those works, with proofs in
+Appendix~A. The new issue is how to sum the effects of intervening
+reflections when even a single curvature derivative may be unavailable.
+
+\subsection{Statements and dependence on formal optics}
+Let \(m=d-1\), \(d\ge 3\). Consider a finite regular word of
+specular reflections in Euclidean \(C^2\) hypersurfaces. Graph charts
+may differ at every occurrence. The initial parameter is the incoming
+oriented line, with all \(2m\) parameters free. At the \(i\)-th contact
+write \(P_i=(X_i,z_i)\) in an orthonormal graph chart, \(z_i=f_i(X_i)\),
+\(g_i=\nabla f_i(X_i)\). Use the \emph{outward} normal convention
+\[
+ c_i=n_i\cdot u_{i-1}=-n_i\cdot u_i>0,\qquad
+ u_{i-1}-u_i=2c_i n_i,\qquad S_i=dn_i|_{T_i},\quad S_i n_i=0.
+\]
+Here \(u_{i-1},u_i\) are the unit directions on either side.
+One can always arrange this sign at a transverse mirror. The operator
+\(S_i\) is symmetric by differentiating normal orthogonality in a graph.
+The one-forms of interest are
+\[
+ \alpha_i=n_i\cdot dP_i,\qquad \tau_i=2c_i\alpha_i .
+\]
+They are evaluated on an enlarged space of derivations defined below.
+On ordinary phase variations all of them vanish.
+
+A cut is a place between successive reflections. Number the occurrences
+from a chosen initial cut. We call a pair deficient if the joint position
+differential has rank less than \(2m\). The deficit is its nullity.
+We work on a measurable set of positive measure, called a positive piece.
+The Lie space used below contains the ordinary phase variations and
+separate changes of the data at individual retained occurrences.
+Sections~2 and~3 define it over a field of measurable functions.
+Here and throughout, the first data at a contact are its position and
+slope, or equivalently its position and chosen unit normal.
+The contact identities are statements over this field, whereas the
+formal graphs in the conclusion have real coefficients.
+
+\begin{theorem}[All-period contact reduction]\label{thm:contact}
+Let \(d\ge3\) and \(q\ge2\). Suppose a regular \(q\)-reflection word on
+\(C^2\) walls closes periodically on a positive-measure set of incoming
+lines, with positive flight lengths. On any positive piece in local
+charts with fixed ranks of all the pairs \(d(X_i,X_j)\), start at any
+fixed cut. Retain each occurrence in order if its joint rank with
+every previously retained occurrence is \(2m\), and omit it otherwise.
+No bound is imposed on the number or nullities of deficient pairs.
+Write \(\mathfrak{l}^{(i)}\) for the
+span of horizontal changes and individual lifts at retained \(i\),
+as in Section 3. Then for every omitted \(B\) and retained \(i\)
+\[
+ \mathfrak{l}^{(i)}\cap\ker\tau_i\ \subseteq\
+                        \ker\tau_B . \tag{1}
+\]
+More precisely, for each cut \(G\) there are bits \(e_G(i)\) such that
+on the entire enlarged Lie space
+\[
+             \sum_{a<G}\tau_a=\sum_{i\ {\rm retained}}e_G(i)\tau_i .
+ \tag{2}
+\]
+Here and below a bit has value zero or one.
+The initial bits are zero. A contribution of type \(i\) means the restriction of the new contact form to \(\mathfrak{l}^{(i)}\). At a retained site its own bit becomes
+one. At an omitted site each type with nonzero contribution changes
+its bit to the opposite value. Other bits stay fixed.
+
+In particular there exist real formal hypersurface graphs, one per
+occurrence, with transverse contacts giving the identity as a formal
+series in all \(2d-2\) parameters of an oriented line. Their centers
+form a closed specular polygon with strictly positive action
+\(\mathcal A=\sum_i(u_{i-1}-u_i)\cdot P_i\).
+\end{theorem}
+
+\begin{corollary}[Measure zero of periodic trajectories]\label{cor:null}
+For every bounded Euclidean billiard table with \(C^2\) boundary in
+dimension \(d\ge3\) and every finite \(q\ge2\), the regular fixed set
+of \(\mathcal B^q\) has measure zero. The union over all periods is null, both
+on the collision section and in the interior unit phase space.
+\end{corollary}
+
+\begin{proof}
+We use one external result here, the formal path theorem
+\cite[Theorem~B, pp.~2--3]{PW}. In the case of the identity final
+isometry it says that a finite sequence of transverse reflections
+in real formal hypersurface graphs which returns the full oriented
+line identically as a formal series has zero action
+\(\sum_i (u_{i-1}-u_i)\cdot P_i\). Each occurrence may use its own
+germ. A positive fixed set would supply exactly these data by
+Theorem~\ref{thm:contact}, including all \(2d-2\) line parameters
+and consistent centers of substitution. Yet at the center, cyclically,
+\[
+ \sum_i (u_{i-1}-u_i)\cdot P_i
+ =\sum_i u_i\cdot(P_{i+1}-P_i)=\sum_i l_i>0,
+\]
+where \(l_i\) is the length of the outgoing flight. This is a contradiction.
+Take the countable union over \(q\). Suspending each null set by the
+flight time preserves nullity, since \((P,u,t)\mapsto(P+tu,u)\) has
+Jacobian \(|n(P)\cdot u|\) relative to the indicated surface measures.
+\end{proof}
+
+Grazing does not add a positive-measure family. In line space the
+tangent rays are images of the unit tangent bundle of the boundary,
+of dimension \(2d-3\), by a \(C^1\) map. The same argument with a
+flight parameter works in the interior. Pulling back through finitely
+many regular reflections and taking a countable union handles any
+first tangency.
+
+Theorems~1--4 are proved here using only classical results.
+The only use of a result from the companion preprint \cite{PW} is in Corollary~1.
+In particular, the following smooth realization concerns one orbit.
+A measure-zero theorem for smooth periodic sets alone would allow
+such an orbit.
+
+\begin{theorem}[One infinitely flat return]\label{thm:smooth}
+Let \(d\ge3\) and \(q\ge2\). If the regular fixed set of the \(q\)-th collision
+iterate has positive measure for a bounded Euclidean \(C^2\) table,
+there exists a bounded connected Euclidean \(C^\infty\) table in the same
+dimension with a regular \(q\)-return at which the Taylor series of
+the collision iterate is the identity. The realized polygon can
+have the same pattern of repeated vertices as the positive piece.
+\end{theorem}
+
+For a test at the level of the first derivative, call two indices
+in a cyclic word of odd length \(2s+1\) maximally separated if their
+difference is \(\pm s\) modulo the length.
+
+\begin{theorem}[Dimension threshold for the odd cycle]\label{thm:sign}
+Let \(d\ge3\) and \(q=2s+1\ge5\). At a regular Euclidean
+\(q\)-return with identity first differential write
+\[
+ r_i=2m-\operatorname{rank}d(P_i,P_{i+s}),\qquad m=d-1.
+\]
+Then \(r_i+r_{i-s}\le m\) for every \(i\), and the inequalities
+cannot all be equalities. In particular
+\[
+                 2\sum_{i=0}^{q-1}r_i\le qm-1 .
+\]
+In dimension three at least one of the \(q\) longest-separation
+pairs has full rank. For \(q=7\) this excludes the simultaneous deficiency of all seven distance-three
+pairs, even without assuming full two-flight pairs.
+The corresponding subset of regular returns in a \(C^2\) table
+has measure zero by the density theorem.
+
+Conversely, for every \(d\ge4\) and every such odd \(q\), there
+is a bounded smooth Euclidean table with a regular primitive
+\(q\)-orbit having identity first differential, deficiency exactly
+one at each longest-separation pair, and full rank at every other
+pair of distinct visits.
+\end{theorem}
+
+\begin{theorem}[One unrestricted contact]\label{thm:alg}
+In \(d\ge3\), fix a countable list of real
+irreducible algebraic hypersurfaces with smooth real points.
+For a defining polynomial \(F\) of degree \(e\), suppose the
+highest homogeneous part \(F_e\) is not divisible over the complex
+numbers by \(v\cdot v=\sum v_j^2\). For a Euclidean \(C^2\) table,
+the regular periodic states for which all but at most one visit in
+a period lie on the regular loci of members of the list form a null
+set. This includes any countable list of polynomial graph patches
+in arbitrary orthonormal coordinates and permits one unrestricted
+\(C^2\) reflection. The exception is counted by occurrence.
+
+\end{theorem}
+
+\subsection{How the contact identity is proved}
+A regular periodic word of positive length has at least two hits.
+Any two consecutive positions have full rank together, since two transverse
+consecutive positions specify the oriented chord in local coordinates.
+Every single position is a submersion. Reversibility and transverse
+intersection give \(C^1\) changes of line chart. The usual collision
+measure \(c\,d\sigma\,d\omega\) is equivalent to Lebesgue measure locally,
+by projection along the rays. Thus all the restrictions here can be
+made in line coordinates, with countably many local boxes. Equality
+of differentiable representatives on a measurable set implies equality
+of their differentials almost everywhere on that set, by density.
+Any fixed finite list of field identities below holds together on
+a positive piece. One does not intersect infinitely many positive
+sets to obtain an actual smooth orbit.
+
+Consider seven hits indexed from zero. Suppose that pairs at
+separation two have full rank and all pairs at separation three
+are deficient. The greedy rule gives the following lists.
+\[
+\begin{array}{c|cccc}
+  \text{omitted occurrence} &3&4&5&6\\ \hline
+  \text{deficient retained partners}&
+  \{0\}&\{0,1\}&\{1,2\}&\{2\}
+\end{array}
+\]
+There are two interior omissions, each coupled to two retained
+sites. Knowing the sum of all the contact forms does not distinguish
+these omissions. Instead we track the sum at every cut. The
+coefficient of a retained form records whether its effect on the
+current line is present or absent.
+\par\smallskip\noindent\emph{The cancellation.} At the first cut at which (2) might break, consider
+the last earlier retained site whose separate commutator changes the
+terminal normal in a way not explained by an already proportional
+contact form. Call its ordinary angular change \(v\), and use the
+extra terminal normal to choose the endpoint-fixing Jacobi direction
+\(p\). Reciprocity converts the error in the longitudinal pencil
+equation into a sum of terminal normal changes. The order of this
+site removes the missing terms in the sum. What remains is the
+derivative of the terminal shape applied to \emph{one vector} \(vP_B\).
+Separation of individual coefficients kills exactly this product.
+There is no assumption that the full matrix derivative vanishes.
+
+Appendix~A constructs the derivations used in Sections~2--9.
+Appendix~B integrates the contact identities and completes the proof
+of Theorem~1. Appendices~C, D and~E prove Theorems~2, 3 and~4,
+respectively. Appendix~D uses only ordinary real differentials.
+
+\section{Line coordinates, measured fields and notation}
+
+For an oriented line with marked point \(P\) and direction \(u\)
+use the two-form \(-d(u\cdot dP)\). It is independent of the choice
+of foot, since replacing \(P\) by \(P+t u\) adds \(dt\) to the
+primitive. With perpendicular displacement \(q\) and angular change
+\(p\) it is
+\[
+                \Omega((q,p),(q',p'))=q\cdot p'-q'\cdot p .
+\]
+Write \(\ell_G\) for the line at cut \(G\), and \(\Omega_G\) for its
+pulled-back form. Telescoping over the intervening contacts gives
+\[
+         \Omega_H-\Omega_G=\sum_{G\le a<H}d\tau_a . \tag{3}
+\]
+For instance outgoing minus incoming equals
+\(d((u_{a-1}-u_a)\cdot dP_a)\). For a one-form we use
+\(d\eta(W,D)=W\eta(D)-D\eta(W)-\eta([W,D])\). The identity follows
+by the product rule and holds on all field derivations. On ordinary
+phase variations the forms agree, since \(dn_a=S_a\,dP_a\) and
+\(S_a\) is symmetric. This also proves symplecticity for the open
+segments used in Appendix A without second derivatives of line maps.
+
+Here is the notation from Appendix A. Write \(s\) for the initial line coordinates. We may use the direction ratios and the intersection with a fixed
+transverse hyperplane as coordinates, so every chart normalization
+is algebraic. Use an ultrafilter on the
+measure algebra of the positive piece and the resulting ordered
+field of measurable functions modulo equality on a filter member.
+At each retained site let \(J_i\subset E_i\) be the piecewise \(C^1\)
+and measurable individual fields, respectively. Let \(H_0\) be the
+field generated by the initial line, the \(J_i\), the first data of
+all contacts and lines and algebraic chart normalizations. Its
+elements have piecewise \(C^1\) phase representatives. Let
+\(H=H_0(E_i:i\ {\rm retained})\). Derivations kill real constants.
+For a subset \(I\) of retained sites put
+\(H_I=H_0(E_a:a\in I)\) and write \(H_{\hat a}\) for omission of
+just \(a\). Here \(H_\varnothing=H_0\).
+
+We will use two consequences of product independence proved in
+Appendix A.
+For disjoint \(I,J\), the fields \(H_I,H_J\) are linearly disjoint
+over \(H_0\). More generally
+\[
+                  H_I\cap H_J=H_{I\cap J}. \tag{4}
+\]
+Indeed choose an individual vector space basis over each \(J_a\)
+containing 1. Products of basis elements are independent over
+\(H_0\). After putting the common labels into the base field this
+remains true for the other labels, by clearing common-label
+denominators. Taking fractions in the two disjoint blocks preserves
+injectivity of multiplication of their tensor product, by clearing
+denominators within each block. Linear disjointness implies the
+intersection assertion. In particular a field element independent
+of each excluded label separately belongs to the field of the
+remaining block.
+
+The horizontal space \(\mathfrak{h}\) has basis the \(2m\) ordinary
+phase partials extended to \(H\) by (26) in Appendix A. We use
+the symbol \(D\) for a horizontal change and \(D_s\) for the matrix
+of all the coordinate partials. In particular \(DP_B\) is a vector,
+while \(D_sP_B\) is a matrix. Each line differential on this space is
+invertible. For \(D\in\mathfrak{h}\), the notation \(D\ell_G\) means
+the variation of the line coordinates at the cut \(G\). The common symplectic form on \(\mathfrak{h}\) is denoted
+by \(\Omega\), with coefficients in \(H_0\) in initial line
+coordinates. Identify a vector \(v\) with the row
+\(v^\flat=\Omega(v,\cdot)\). A position row corresponds to a vector
+in the Lagrangian
+\[
+     L_a=\{D\in\mathfrak{h}:DP_a=0\}.
+\]
+Indeed the angular pencil through \(P_a\) is Lagrangian and equals
+this kernel at either adjacent cut. Put \(K_i=L_i\cap L_B\) when the
+terminal site is \(B\). Its dimension is the pair rank loss.
+
+\section{Coefficient derivations and individual types}
+
+\paragraph{Which changes are allowed?}
+A horizontal variation differentiates all positions simultaneously.
+We will also vary the individual data at one retained position while
+requiring that the data at other retained positions change only
+through their position coordinates. The issue is compatibility with
+all identities of the measured field.
+
+Appendix A constructs separate lifts of
+\(C_{iab}=[D_{ia},D_{ib}]\), where the \(D_{ia}\) extend the individual
+coordinate derivatives \(J_i\to E_i\). They need not commute. Each
+such lift fixes the initial line, has the given individual action and
+is horizontal at other retained labels in the sense of (27).
+It kills the position at its own site and is contact at \emph{every} site,
+meaning that all \(\alpha_a\) evaluate to zero on it.
+
+\paragraph{Separating a single coefficient.}
+We include additional derivations to detect every rough coefficient.
+At retained \(i\) choose a vector space basis of \(E_i\) over
+\(J_i\) containing \(1\), with
+\(h_\nu\) denoting the entries other than 1. Let \(f_\nu\) extract
+the coefficient of \(h_\nu\). Define
+\[
+ Z_{\nu a}u=f_\nu(\partial_{ia}u),\qquad u\in J_i .
+\]
+This satisfies the product rule by \(J_i\)-linearity. Extend to \(E_i\)
+by a transcendence basis and separability. It kills the individual
+position and height. On the slope its value is column \(a\) of
+the symmetric coefficient matrix \(H_\nu\) in
+\(\nabla^2 f_i=H_*^0+\sum h_\nu H_\nu\).
+
+For each \(F\in H_0\) there is a finite expansion
+\[
+ D_sF=F_{[0]}+\sum_\nu h_\nu F_{[\nu]},\quad
+       F_{[\nu]}=(Z_{i\nu a}^{\uparrow}F)_a D_sX_i \tag{5}
+\]
+over \(H_{\hat i}\), where columns are indexed by \(a\).
+To verify it use the triangular first differential in Appendix A.
+The derivative of \(X_i\) depends only on preceding derivatives
+and its own slope, hence is over \(H_{\hat i}\). Each nonconstant
+coefficient first appears at an individual slot at \(i\), with
+\(D_sX_i\) on the right. Through all later formulas it is propagated
+only by left multiplication and addition. No chain visits \(i\)
+twice. The coefficient columns are unique by product independence
+and a right inverse of \(D_sX_i\) over \(H_{\hat i}\).
+Multiplying \(F_{[\nu]}\) by this inverse defines an actual
+derivation on \(H_0\) with values in \(H\), by the product rule.
+It fixes the initial line, acts as prescribed at \(i\), and acts
+horizontally at all the other retained sites on \(J_j\), by (5)
+applied to individual functions. Extend by (27) and product
+independence. Taking the same coefficient in
+\(D_s z_a=g_a^tD_s X_a\) proves contact everywhere, since the
+weight belongs to \(H_0\). Call these the coefficient lifts.
+
+Use the individual and global Lie spaces of Appendix A enlarged by
+these generators and their lifts. Their lifting, spanning and uniqueness
+proofs are unchanged, since at *other* retained sites the only
+vertical bracket errors are still the separate commutators (28).
+Write \(\mathfrak{l}^{(i)}\) for the span over \(H\) of horizontals
+and individual lifts at \(i\). It acts horizontally on all other
+retained fields. In particular the bracket of such a change with
+a horizontal change is of the same type up to separate commutators
+at other labels. All the latter have contact everywhere. The original Lie space
+without the new coefficient generators is a subspace, and the
+same is true for each original type. For a
+single individual lift, if \(DX_i=0\) then the bracket with \(D\)
+kills \(E_i\), because the lift preserves that field. This last
+assertion uses individual coefficients.
+
+\paragraph{Types that cannot contribute.}
+For later retained \(i>B\), \(\alpha_B=0\) on its type, by fixing
+the initial line and applying triangular recovery. For a full pair
+\(i,B\), lift an individual generator with \(X_B\) fixed. This is
+possible for coordinate generators by full joint rank, and for
+coefficient generators by adding a horizontal correction fixing
+\(X_i\). Such lifts also kill \(z_B\) by contact. Bracket two
+lifts fixing \(X_B,z_B\). Correct each separate error at the other
+retained labels by a horizontal change so that the error kills both
+\(X_i,X_B\). It then kills \(E_i\) by (27), and also \(z_B\) by contact.
+In particular the correction preserves the individual bracket at \(i\). Subtract these
+errors to get a lift of the individual bracket still fixing
+\(X_B,z_B\). Generation and uniqueness modulo horizontals prove
+\(\alpha_B=0\) on this type as well.
+
+\section{Transport and the focal equation}
+
+We prove (2) by induction on the cuts. The initial case and the step at a retained site
+follow from the type decomposition. Assume (2) up to the cut \(H'\)
+immediately before an omitted \(B\). Use only earlier retained
+indices for now. Write \(e_i=e_{H'}(i)\), \(e_a(i)\) for the bit
+of \(i\) just before site \(a\ne i\), and
+\[
+ \chi_{ia}=e_a-e_i(a)\quad(i\ne a),\qquad \chi_{ii}=0 .
+\]
+In particular for \(i<a\), \(\chi_{ia}=e_a\).
+Two indices cross here if both \(\chi_{ia},\chi_{ai}\) are nonzero.
+
+For \(W\) of type \(i\) define its horizontal vector \(Y=Y_i(W)\)
+by \(\Omega(Y,D)=d\tau_i(W,D)\). Horizontal corrections do not
+affect \(Y\). If \(W\) is contact at \(i\), put
+\(A_i(W)=Wn_i-S_iWP_i\). We have
+\[
+       \Omega(Y,D)=2c_i A_i(W)\cdot DP_i,\qquad Y\in L_i. \tag{6}
+\]
+The formula follows by symmetry of \(S_i\) and the contact of
+both arguments. Let \(U_i\) be the space of all such \(Y\), and
+\(V_i\subset U_i\) the span of the vectors for the separate
+commutators. Individual vertical contact changes, which kill
+\(X_i,z_i\), suffice to span \(U_i\). Indeed one performs row
+reduction on the individual evaluation maps over \(E_i\), after
+subtracting the coordinate derivative with the given position
+change. Extension to \(H\) preserves the ranks.
+
+In particular \(U_i=0\) if and only if \(\alpha_i\) vanishes on
+the type. If \(U_i=0\), all individual contact elements act on the
+normal by the horizontal formula. Their brackets are contact by
+symmetry of the shape, so they contain the generated space.
+Conversely if the form vanishes on the whole individual Lie space,
+exterior differentiation there against the coordinate generators
+gives (6) with zero on the left.
+
+Choose first the gauge \(W s=0\), by horizontal subtraction.
+For every cut up to and including \(H'\),
+\[
+                       W\ell_G=e_G(i)Y\ell_G . \tag{7}
+\]
+Indeed evaluate (3) and the exterior derivative of (2) on \(W,D\).
+All retained terms other than \(i\) vanish because \(W\) acts
+horizontally there. Nondegeneracy at \(G\) proves (7), even if
+\(W\) is noncontact at \(i\). A contact change at \(i\) then
+fixes \(P_i\), by transversality on the fixed incoming line.
+At another retained site \(a\) before \(B\), it induces \(WP_a=e_a(i)YP_a\)
+by the same incident-line computation. The latter holds for
+arbitrary \(W\) of type \(i\) in this gauge.
+
+For a crossing,
+\[
+                            \Omega(U_i,U_a)=0 . \tag{8}
+\]
+For \(i<a\), take two contact changes of the respective types in
+the initial gauge. The form at \(H'\) on the pair is
+\(e_i e_a\Omega(Y_i,Y_a)\). The derivative of (2) gives
+\(e_a e_a(i)\Omega(Y_i,Y_a)\), since the later change fixes
+the earlier site, and at \(a\) the earlier change acts by
+\(e_a(i)Y_i\) on the first data. The coefficients differ exactly
+in the crossing case. This proves (8).
+
+\paragraph{The moving pencil.}
+For a deficient \(i,B\) take \(G_i\) just before \(i\) if \(e_i=0\),
+just after \(i\) if \(e_i=1\). Put \(\epsilon_i=1-2e_i\), so the
+line direction \(u\) at \(G_i\) satisfies \(n_i\cdot u=\epsilon_i c_i\).
+Write \(w\) for the direction at \(H'\). For any \(0\ne p\in K_i\),
+choose orthonormal transverse frames and feet depending only on
+the respective lines. Let \(a,b\) be signed distances from the
+feet to \(P_i,P_B\). The horizontal differential \(J\) from
+\(G_i\) to \(H'\) satisfies
+\[
+       Ju_*=w_*,\qquad u_*=(-a h,h),\qquad w_*=(-b h',h') ,
+              \quad h,h'\ne0 ,
+\]
+where \(h,h'\) are the angular components of \(p\). These are
+ordinary field vectors found by linear elimination. Equivalently,
+\(p\) gives a Jacobi field with the two positions fixed.
+
+We will also test this pencil by a different type \(j\) when
+\(\chi_{ij}=0\), including \(j=i\). For \(W\) of type \(j\), take
+\(Y=Y_j(W)\), start in the initial gauge and subtract \(e_jY\).
+Now \(W\ell_{G_i}=W\ell_{H'}=0\), and for \(a'\ne j\) retained
+before \(B\) we have \(W X_{a'}=-\chi_{a'j}Y X_{a'}\).
+Use the abbreviation
+\[
+ C_r(D,F)=\sum_{l,k}(D X_{rl})(F X_{rk}) C_{rlk}^{\uparrow},
+       \qquad T_r(D,F)=Y_r(C_r(D,F)).
+\]
+Differentiate \(Ju_*=w_*\) and pair the differentiated vector
+in the first slot with the original in the second. Symplecticity
+cancels the changes in \(h,h'\), giving
+\[
+ -(Wb)|h'|^2=\Omega((WJ)u_*,w_*)-(Wa)|h|^2 .
+\]
+Indeed
+\(\Omega(Wu_*,u_*)=-(Wa)|h|^2\), with the two terms involving
+\(Wh\) cancelling, and the output has the same formula.
+The frame changes vanish since both bounding lines are fixed.
+In the equivalent line coordinates
+\[
+             (WJ)p\ell_{G_i}=[W,p]\ell_{H'}-J[W,p]\ell_{G_i}.
+\]
+The type \(j\) part of this bracket gives zero difference by
+equal bits. The remaining parts are (28) at the other sites,
+with line differences given by (7). Later labels have both
+bits zero. Thus the exact formula is
+\[
+\begin{aligned}
+ \frac{|h'|^2}{c_B}\alpha_B(W)
+ &= {\mathbf{1}}_{i=j}\,\frac{|h|^2}{\epsilon_i c_i}\alpha_i(W)\\
+ &\quad+\sum_r\chi_{ir}\chi_{rj}
+                      \Omega(T_r(Y,p),p).
+\end{aligned} \tag{9}
+\]
+Indeed \(Wb=\alpha_B(W)/c_B\), and \(Wa=\alpha_i(W)/(\epsilon_i c_i)\)
+with the numerator zero for \(j\ne i\). In the bracket difference
+the \(r\) term carries \(\chi_{ir}\), and the position change
+supplies \(-\chi_{rj}\). This explains both signs. The sum is
+over earlier retained sites.
+
+Fixing two lines does not freeze the differential between them.
+For example, put \(F_s(x,y)=(x+sy,y)\) and \(K_M(x,y)=(x,y+Mx)\)
+for a symmetric matrix \(M\). In the symplectic family
+\(J(t)=F_{-b}F_{tr}K_M F_a\) the pencil vector \((-ah,h)\) goes at
+zero to \((-bh,h)\), while its image has derivative \((rh,0)\).
+The extra pairing is \(r|h|^2\) even at fixed input distance.
+This linear example explains why we retain the entire sum in (9).
+
+Call \(i\) determined if \(\alpha_B\) on its type is a multiple
+of \(\alpha_i\), with the convention that it must vanish if
+\(\alpha_i\) does. Otherwise call it undetermined. Three consequences
+will be used.
+
+\begin{itemize}
+\item For \(j=i\), if \(p\) is orthogonal to every crossing \(V_r\),
+  (9) proves determination. Hence for an undetermined \(i\),
+  \(K_i\cap U_i=0\) by (8).
+\item On the contact changes of \(i\), \(\alpha_B\) factors linearly
+  through \(Y_i\), by taking any fixed nonzero \(p\in K_i\) in (9).
+  The full-rank case was proved in Section 3.
+\item At a determined site with nonzero contribution, say
+  \(\alpha_B=z\alpha_i\), \(z\ne0\), differentiation on a contact
+  \(W\) of its type and horizontal \(D\) gives
+  \(A_B(W)\cdot DP_B=z A_i(W)\cdot DP_i\).
+  Here \(A_B(W)=Wn_B-S_B WP_B\). The extra bracket errors are
+  contact at both sites. Thus \(U_i\subset K_i\). We call these
+  sites switching sites at \(B\) and denote their set by \(M\).
+  The exact change of bit is proved in Section 9.
+\end{itemize}
+
+\section{Terminal covectors and reciprocity}
+
+For a lift \(Z\) of an individual element at \(i\) with
+\(\alpha_B(Z)=0\), define
+\[
+       k(Z)(D)=2c_B A_B(Z)\cdot DP_B=-\tau_B([Z,D]). \tag{10}
+\]
+Both \(Z,D\) are contact at \(B\). If \(DX_i=0\), the bracket
+is horizontal plus separate commutators since it kills \(E_i\).
+Hence \(k(Z)\) is represented by a vector in \(K_i\). We use the
+same letter for the covector and this vector, writing \(k(Z)(D)\)
+for evaluation. This conclusion also holds on spans of the stated
+lifts. It applies to every separate commutator and coefficient lift.
+At a determined site with zero form these covectors are zero.
+For \(a\in M\), on individual contact changes the map is
+\[
+                 k(Z)=(c_B z/c_a)\,Y_a(Z)^\flat \tag{11}
+\]
+as a covector, by Section 4.
+
+\emph{Reciprocity.} Let \(Z_i,Z_r\) be lifts of individual vertical
+elements at different retained sites, contact at their own sites
+and at \(B\). Write \(v_i=Y_i(Z_i),v_r=Y_r(Z_r)\). Then
+\[
+             \chi_{ir}\, k(Z_i)(v_r)
+                  =\chi_{ri}\, k(Z_r)(v_i). \tag{12}
+\]
+To see this subtract \(e_r(i)v_i\) from the initial gauge for
+\(Z_i\) and \(e_i(r)v_r\) for \(Z_r\). Each adjustment preserves
+its own individual action and kills the other individual field,
+by (7). Their bracket kills both fields, and is horizontal plus
+separate commutators at the remaining labels. Thus it is contact
+at \(B\). Their position changes at \(B\) are
+\(\chi_{ri} v_i P_B,\chi_{ir} v_r P_B\), by transversality and
+contact. Evaluate \(d\tau_B\) on the pair to get (12).
+The formula extends bilinearly. We will also use this proof when
+the first individual vertical element is only contact at \(B\)
+and the second has \(k(Z_r)=0\). Correct the first lift to fix
+\(X_i,X_r\) by full joint rank while keeping the given action
+at \(i\). Its terminal position no longer matters. We still get
+\(\chi_{ir} k(Z_i)(v_r)=0\).
+
+Define the terminal tensor
+\[
+                    B_r(D,F)=k(C_r(D,F)).
+\]
+Its values annihilate \(L_B\), it is skew in \(D,F\), and
+\[
+ B_r(D,F)(G)+B_r(F,G)(D)+B_r(G,D)(F)=0 . \tag{13}
+\]
+All arguments factor through the position differential at \(r\):
+for the last one this follows from (10). Take horizontal lifts
+of the individual coordinate directions at \(r\). By (10) the
+three terms are minus \(\tau_B\) of lifts of the individual
+triple brackets. Their sum is zero by Jacobi, since horizontal
+corrections and separate errors at other sites are contact at
+\(B\). This proves (13) without differentiating a measured
+curvature in a coordinate chart.
+
+\section{Dependence of the terminal shape on rough coefficients}
+
+First let \(i\) be undetermined. On the span of the separate
+commutator and coefficient lifts at \(i\), \(k(Z)\) depends only
+on \(v=Y_i(Z)\). Indeed, if \(v=0\), in the initial gauge
+\(ZP_i=Zn_i=0\). For horizontal \(D\), \([Z,D]\) is contact at
+\(i\) and has
+\[
+                  A_i([Z,D])=(Z S_i)\,DP_i .
+\]
+This follows by applying \(Z\) to \(Dn_i=S_iDP_i\). The matrix
+\(Z S_i\) is symmetric and kills \(n_i\). Its tangent image, after
+the identification (6), lies in \(U_i\), since the bracket is
+of type \(i\) plus separate errors at the other sites. Those
+errors act horizontally at \(i\) and have contact at \(B\).
+Thus by the second consequence of (9), (10) is a linear functional
+of \((Z S_i)DP_i\). Symmetry puts this row in \(U_i\) as well.
+It belongs to \(K_i\), so it is zero. For combinations of lifts
+the same argument uses (10) by linearity, since each summand is
+contact at \(B\).
+
+In fact
+\[
+                k(Z_{i\nu a}^{\uparrow})=0
+                          \quad(i\notin M). \tag{14}
+\]
+Only an undetermined \(i\) needs proof. Use column matrices
+\(M_\nu=(Z_{i\nu a}^{\uparrow}P_B)_a\),
+\(N_\nu=(Z_{i\nu a}^{\uparrow}n_B)_a\) and
+\(A_\nu=N_\nu-S_B M_\nu\). We have \(A_\nu^t M_\mu=0\)
+for every \(\nu,\mu\), since the columns of \(M_\mu\) are \(e_i vP_B\)
+by (7) and contact, and (10) pairs them with elements of
+\(K_i\subset L_i\), which annihilate \(v\in L_i\).
+Use (5) in the skew part of
+\((D_sP_B)^t D_s n_B\), which vanishes by symmetry. This gives
+a polynomial of degree at most two in the \(h_\nu\) over
+\(H_{\hat i}\). Its quadratic part vanishes coefficientwise,
+since \(M_\mu^t N_\nu=M_\mu^t S_B M_\nu\) and \(S_B\) is symmetric.
+Here \(S_B\) is used only to verify equality of coefficients.
+The remaining affine polynomial vanishes coefficientwise by
+linear independence. Its formal partial in \(h_\nu\) evaluated
+at the actual entries therefore gives symmetry of
+\[
+                        (D_sP_B)^t A_\nu D_sX_i .
+\]
+Its columns are in \(K_i\) as covectors. Its rows are in \(U_i\):
+\(A_\nu\) kills \(\ker H_\nu\) by the factorization just proved,
+and the rows of \(H_\nu\) span its column space. A vertical slope
+change \(h\) in graph coordinates gives exactly a common nonzero
+scalar times \(h^t D_sX_i\) in (6), by differentiating the unit
+normal at fixed position. Thus the symmetric matrix is zero by
+\(K_i\cap U_i=0\). Full position ranks and tangency give
+\(A_\nu=0\), proving (14). No algebraic independence among
+coefficients from one label was used.
+
+We need the following consequence for the actual terminal shape
+\(S=S_B\), which belongs to \(H\) by \(D_s n_B=S D_sP_B\),
+the full tangent rank and \(S n_B=0\). For \(a\notin M\),
+write the two differential matrices in the expansion (5) at
+\(a\). Equation (14) gives \(N_\nu=S M_\nu\) for every nonconstant
+coefficient. Subtraction gives the same equality for the constant
+parts. The columns of all these position coefficients together
+span the tangent space, since they are tangent, and their combinations
+\(D_sP_B\) already span it. Solving on a minor, including the
+normal column, gives \(S\in H_{\hat a}\). Consequently
+\[
+                              S\in H_M \tag{15}
+\]
+by (4), entrywise.
+
+If \(a\in M\), the columns of its coefficient lifts have
+\(Y_a\in U_a\subset L_B\), so \(M_\nu=0\). In particular
+\(D_sP_B\) is over \(H_{\hat a}\). By solving for \(S\) on
+the same fixed minor of \(D_sP_B\) with the normal adjoined,
+\[
+ S=S^0+\sum_\nu h_\nu S^\nu,\qquad
+ S^\nu D_sP_B=N_\nu D_s X_a,\qquad S^\nu n_B=0
+\]
+over \(H_{\hat a}\). The coefficient matrices are symmetric
+by independence. The images of \(S^\nu\) lie in the spans
+of the columns of \(N_\nu\).
+
+\paragraph{Why projection is needed.}
+A horizontal \(p\) fixing \(P_B\) need not kill the field entries
+of \(S_B\). The extensions in (26) describe the retained labels,
+whereas \(B\) is omitted. To use constancy on the actual fibers we
+will isolate pairs of vectors with genuine first derivatives.
+
+\noindent\emph{Projected derivative lemma.} Let \(i\notin M\) and let \(v\)
+be the vector of a single separate commutator lift at \(i\).
+Suppose \(\Omega(U_a,v)=0\) for every \(a\in M\). Then
+\[
+          (p S)\,(vP_B)=0\qquad(p\in L_B). \tag{16}
+\]
+To prove this, set \(y=vP_B\). For \(a\in M\) the columns of
+\(N_\nu\) are orthogonal to \(y\), by (11) and \(M_\nu=0\).
+Thus \(S^\nu y=0\). Also \(v\), in initial phase coordinates,
+is over \(H_{\hat a}\). Indeed its dual row is
+\(2c_i b^t D_sP_i\), where \(b=C_{ilk} n_i\in E_i^d\)
+for the specified individual commutator. In (5) at \(a\ne i\)
+the nonconstant coefficient of \(D_sP_i\) consists of columns
+\(e_i(a)Y_a(Z_{a\nu l}^{\uparrow})P_i\) multiplied by \(D_sX_a\).
+Pairing each column with \(b\) gives zero by (6) and the assumed
+orthogonality. The initial symplectic matrix is over \(H_0\).
+Since \(D_sP_B\) also omits \(a\), both \(y\) and \(Sy=S^0y\)
+are over \(H_{\hat a}\). Intersecting over \(a\in M\) gives
+\(y,Sy\in H_{M^c}^d\).
+
+Now expand these two vectors in one finite \(H_0\)-independent
+list in \(H_{M^c}\), say \(y=\sum t_j y_j\), \(Sy=\sum t_j z_j\).
+By (15) and disjointness in Section 2, \(S y_j=z_j\) for each
+\(j\), where \emph{both} \(y_j,z_j\) belong to \(H_0^d\).
+Use phase coordinates \((X_B,\eta)\) and localize to pieces with
+\(C^1\) representatives for these vectors. On a fiber of \(X_B\)
+the actual matrix \(S\) is constant. At almost every point of
+each piece, by Fubini and fiberwise density, differentiating the
+equality along that fiber gives \(S\,p y_j=p z_j\) for every
+horizontal \(p\in L_B\). On the other hand the field derivative
+of the same equality gives \((pS)y_j+S\,p y_j=p z_j\). Subtraction
+and linear combination prove (16). Only the \(H_0\) columns
+were differentiated as actual functions.
+
+\section{The last contributing commutator}
+
+Suppose some type at \(B\) is undetermined. We show first that
+there is an undetermined index \(i\) with a separate commutator
+\(Z_i\) such that \(k(Z_i)\ne0\).
+
+At an undetermined index take a shortest nested individual
+bracket of generators with a lift having nonzero terminal contact
+form. Indeed, expanding brackets with coefficients by the product rule
+leaves a span of bracket words. Jacobi puts these words in right-nested
+form. If every word were contact at \(B\), so would be their span
+and all horizontals, contrary to nondetermination. Its length is at least two. The outermost generator
+cannot be a coefficient derivation. Indeed for that generator
+subtract \(e_i Y_i\) from the initial gauge. This preserves its
+individual action and fixes the incoming line at \(B\), hence the
+position by contact and the normal by (14). Bracketing it with
+a lift of the shorter word, which has contact at \(B\), still
+gives contact at \(B\), by exterior differentiation of \(\alpha_B\).
+The errors at the remaining labels are contact. This is impossible.
+
+Thus the last bracket is against a coordinate generator. Use a
+horizontal lift of that generator. By (10) the lift of the shorter
+word has a nonzero terminal covector \(p\in K_i\). Subtract an
+individual coordinate combination using a horizontal lift to make
+the shorter word vertical without changing \(p\). By (9) some
+crossing label \(r\) must have a separate commutator with
+\(p(v_r)\ne0\). It cannot belong to \(M\), since \(U_r\subset L_B\)
+there. If its terminal covector were zero, the last variant of (12)
+would give \(\chi_{ir}p(v_r)=0\). Thus \(r\) has the required
+property.
+
+Choose the \emph{last} such undetermined index in the original order,
+now called \(i\). Fix one of its separate commutators \(Z_i\) with
+\[
+                       0\ne p=k(Z_i),\qquad v=Y_i(Z_i).
+\]
+Here \(p\in K_i\). Again (9) requires a crossing \(r\) with
+\(p(v_r)\ne0\) for some separate commutator there. By (12) and
+\(U_r\subset L_B\) at switches, this \(r\) is undetermined with
+a nonzero terminal covector. Hence \(r<i\). Since
+\(\chi_{ri}=e_i\ne0\), we have
+\[
+                  e_i=1,\qquad \chi_{ai}=1\quad(a<i). \tag{17}
+\]
+
+We claim that every \(a\in M\) satisfies
+\(\chi_{ai}\ne0\) and \(\Omega(U_a,v)=0\). Take a nonzero vector
+\(p_a\in U_a\) from an individual vertical contact change there.
+By (11) it is proportional to its terminal covector. For any
+other label \(r\), if \(\chi_{ar}\ne0\) and \(\chi_{ra}=0\),
+reciprocity (12) gives \(\Omega(p_a,V_r)=0\). If both are
+nonzero this follows from (8). Thus
+\(\chi_{ar}\Omega(p_a,V_r)=0\) for all \(r\).
+If \(\chi_{ai}=0\), use (9) with pencil at \(a\), source \(i\),
+and \(p_a\in K_a\). Every summand vanishes and there is no
+diagonal term, giving \(\alpha_B=0\) on type \(i\), impossible.
+Consequently \(\chi_{ai}\ne0\). Apply the same orthogonality
+to \(r=i\), and span with the individual contact changes at \(a\).
+This proves the claim and allows (16) for the chosen \(v\).
+
+\section{Cancellation on the common pencil}
+
+For any horizontal \(D,F\) the bracket is horizontal plus
+\(\sum_r C_r(D,F)\), by (28) at each site and the spanning
+argument. These lifts are contact at \(B\). Apply the bracket
+to \(n_B\) using \(Dn_B=S DP_B\) and subtract \(S[D,F]P_B\).
+With \(D=p,F=v\), since \(pP_B=0\), one obtains
+\[
+ \sum_r B_r(p,v)(G)=2c_B\big((pS)(vP_B)\big)\cdot GP_B=0
+                    \qquad(G\in\mathfrak{h}) . \tag{18}
+\]
+The last equality is exactly (16).
+
+Let \(W\) be any contact change of type \(i\) and \(Y=Y_i(W)\).
+For \(r\ne i\), (12) on the separate lifts, followed by linearity
+and (13), gives
+\[
+\begin{aligned}
+ \chi_{ir}\chi_{ri}\Omega(T_r(Y,p),p)
+ &=-\chi_{ri}^{\,2} B_r(Y,p)(v)\\
+ &= \chi_{ri}^{\,2} B_r(p,v)(Y).
+\end{aligned}
+\]
+In the first equality, use
+\(\Omega(T_r(Y,p),p)=-k(Z_i)(T_r(Y,p))\) and apply (12) to each
+commutator before summing. The last equality uses \(B_r(v,Y)(p)=0\) because \(p\in L_B\).
+This is the exact projection of the intermediate changes. In
+particular no separate vanishing of those changes is required.
+
+The weighted sum on the right is the unweighted sum (18).
+Indeed for \(r<i\) use (17). At \(r=i\) the term vanishes
+because \(pX_i=0\). For \(r>i\) an undetermined index has
+\(B_r=0\) by maximality, and a determined index with zero form
+has \(B_r=0\) by (10). At a switching index the weight is one
+by Section 7. Later retained sites beyond \(B\) also have zero
+terminal tensor. This proves the equality of sums.
+
+Equation (9) now gives \(\alpha_B(W)=0\) whenever
+\(\alpha_i(W)=0\). This is determination, the desired contradiction.
+Thus every index is determined at this cut, in every dimension.
+
+\section{The exact multiplier at a switching site}
+
+For \(i\in M\) we have \(\alpha_B=z\alpha_i\) on its type.
+Choose a fixed individual vertical contact element changing \(n_i\)
+by a nonzero \(a\in E_i^d\). Write \(W\) for its lift and
+\(b=A_B(W)\). Thus
+\[
+                   b\cdot DP_B=z\,a\cdot DP_i.
+\]
+In (9) use the pencil with input angular vector
+\(h=a-(a\cdot u)n_i/(n_i\cdot u)\) at \(G_i\). Its horizontal
+field \(p\) is a nonzero multiple of \(Y_i(W)\) by pairing
+with every horizontal \(D\), since \(\Omega(p,D)=-a\cdot DP_i\).
+At \(H'\) the same pairing gives
+\(h'=b_0-(b_0\cdot w)n_B/c_B\), \(b_0=b/z\).
+It fixes the terminal position. As \(p\in U_i\), by (8) the
+sum in (9) for source \(i\) vanishes for \emph{every} change of
+this type. Since the two forms are nonzero there, this gives
+\[
+                  z=\epsilon_i(c_B/c_i)|h|^2/|h'|^2 . \tag{S}
+\]
+
+The field \(p\) kills \(a\), since it kills \(E_i\). It kills
+both endpoint normals and positions. Differentiating the form
+identity on \(p\) and a type \(i\) change of nonzero \(\alpha_i\)
+gives \(p z=0\) because the exterior derivatives of the two normal
+forms are zero on this pair, and bracket errors are contact.
+Correct \(W\) horizontally as in (9) to fix both lines. The
+correction preserves its prescribed individual action because
+\(Y_i(W)X_i=0\). It now fixes \(P_B\) by contact, so
+\(b=Wn_B\). At every other earlier retained site \(r\), \(W X_r\)
+is proportional to \(p X_r\). Thus the errors of \([p,W]\)
+there vanish by skew symmetry. At \(i\) this bracket kills \(E_i\).
+At later retained sites \emph{after} \(B\) one need not know the
+position changes, since their separate errors with the initial line
+fixed annihilate all first data through \(B\) by triangularity.
+Consequently \([p,W]\) acts horizontally on \(P_B,n_B\).
+It fixes \(P_B\), and hence fixes \(n_B\). It follows that
+\(p b=W(p n_B)+[p,W]n_B=0\). This step uses no derivative of
+\(S_B\).
+
+Let \(x,y\) be the tangential components of \(u,w\) at their
+respective endpoints. Then \(p x=a,\ p y=b_0\). The expressions
+\[
+ H_i=c_i^2|h|^2=c_i^2|a|^2+(a\cdot x)^2,\qquad
+ H_B=c_B^2|h'|^2=c_B^2|b_0|^2+(b_0\cdot y)^2
+\]
+are positive and killed by \(p\), since \(c_i^2=1-|x|^2\)
+and \(c_B^2=1-|y|^2\). Equation (S) gives
+\(z=\epsilon_i t^3 H_i/H_B\), \(t=c_B/c_i>0\), so \(p t=0\).
+Differentiating \(c_B^2=t^2 c_i^2\) once and twice gives
+\(b_0\cdot y=t^2 a\cdot x\) and \(|b_0|^2=t^2 |a|^2\).
+Thus \(H_B=t^4 H_i\), \(z=\epsilon_i/t\) and
+\[
+                     \tau_B=(1-2e_i)\tau_i
+                          \quad\text{on type }i .
+\]
+On all other types \(\tau_B\) is zero. Since the types span and
+all other retained forms vanish on each type, this proves (2)
+at the next cut by changing exactly the bits of \(M\). The
+induction proves (1) and (2). In particular on the full Lie space
+\[
+             \tau_B=\sum_i (e_{B+}(i)-e_{B-}(i))\,\tau_i . \tag{19}
+\]
+
+\appendix
+\section{The measured lifting construction}
+The construction has three steps. Jointly nonsingular position pairs
+separate products of measurable functions. A quadratic estimate then
+isolates the part of an individual commutator that is visible at the
+output of a triangular calculation. Finally, a focal determinant
+expresses every omitted contact by such a calculation. This order
+avoids assuming a chain rule for the derivative of a continuous Hessian.
+
+
+The local symbols \(U_i,L_i,K_i\)
+in Appendix A.2 denote slots, response matrices and fiber kernels.
+They are independent of the angular spaces in the main proof. The initial Lie spaces here
+precede the extra generators of Section 3.
+
+\subsection{Measurable coefficients on independent position charts}
+
+Use local coordinates \(s\) of the initial line, and write the wall at
+site \(i\) as \((X_i,z_i)=(X_i,f_i(X_i))\) with slope \(g_i=\nabla f_i\).
+Use fixed orthonormal graph coordinates at each occurrence. Every line
+in the word gives full local coordinates by reversibility. Every
+\(X_i\) is a submersion. In this section the indices in products of
+individual functions run over retained sites only. In small boxes the
+pairs \((X_i,X_j)\) have nonsingular Jacobians. Use phase coordinates
+\(s_i(x,y)\) with \(X_i=x\), and write \(G_{ij}=X_j\circ s_i\).
+Take boxes with margins and \(D_yG_{ij}\) uniformly close to fixed
+invertible matrices, with the maps one-to-one there for fixed \(x\).
+We use bounded positive Jacobian weights when changing these coordinates.
+
+Work modulo null sets, and fix an ultrafilter of the measure algebra
+of the positive family. Finite measurable functions, identified on a
+member of the filter, form an ordered field \(\mathcal M\). A finite
+partition selects one member. A countable partition may always be used
+for a piecewise representative, without selecting a cell. Use the
+following subfields.
+
+\begin{itemize}
+\item \(C\) consists of piecewise \(C^1\) functions in phase.
+\item \(E_i\) consists of piecewise measurable functions of \(X_i\)
+  alone, and \(J_i\) consists of those with piecewise \(C^1\)
+  representatives in that individual variable.
+\end{itemize}
+
+The pieces here are countably many measurable phase subsets.
+For instance, on each piece a representative in \(J_i\) agrees with
+a \(C^1\) function of \(X_i\) on a neighborhood of its projection.
+Different pieces may use different functions. On each such piece
+equality of two representatives gives equality of their derivatives
+almost everywhere where both are differentiable. For individual
+functions use the full rank of \(dX_i\). Differentiation of \(J_i\)
+in the individual coordinates thus takes values in \(E_i\).
+The position, height and slope are in \(J_i\), while the actual Hessian
+need only belong to \(E_i\).
+
+We prove two separation facts. In the proofs, obtaining a positive piece
+of every positive restriction suffices for a countable cover modulo
+null sets, by taking a countable union of maximal measure.
+
+\begin{lemma}[Averaging] Suppose on a positive phase set
+\[
+    F(s,u_1(X_1),\ldots,u_N(X_N))=0
+\]
+for finite measurable vector functions and a \(C^1\) map \(F\).
+Let \(L_i\) be its partial differential in slot \(i\). Suppose for
+almost every \(x\), no nonzero fixed vector is killed by \(L_i\) on
+a positive part of that \(x\)-fiber. Then the \(u_i\) are individually
+\(C^1\) on pieces covering the set up to measure zero.
+
+\end{lemma}
+\begin{proof} We describe the compact restrictions because the density
+of a single point is insufficient for this averaging argument. Start
+with compact positive data on whose projections the \(u_i\) are
+continuous, using Lusin's theorem and the bounded marginal densities.
+The supremum over unit \(b\) of the volume of the fiber where
+\(|L_i b|<\eta\) tends to zero as \(\eta\downarrow0\) for almost every
+\(x\). Otherwise a converging subsequence of unit vectors violates
+the hypothesis. The supremum is measurable by a countable dense set
+and the strict inequality. Retain a positive compact subset on whose
+projections this convergence for the original fibers is uniform, by
+Egorov's theorem. Trim fibers of mass below \(\delta\), cycling through
+all indices and using the Jacobian of \(s_i\) for mass. This preserves
+compactness by upper semicontinuity of the fiber integrals. Each position
+removed at a given label is charged at most once. The total loss is at
+most \(\delta\) times the sum of the volumes of the finitely many
+position boxes. Take \(\delta\) small and intersect the nested compact
+sets. Every nonempty fiber of the resulting positive compact set \(K\)
+has mass at least \(\delta\).
+
+Let \(m_i(x,y)\) be the normalized conditional densities of \(K\)
+in these coordinates. They are uniformly bounded. The preceding
+small-value estimate implies a uniform lower bound
+\(G_i(x)=\int L_i^t L_i\,m_i\,dy\ge c I\) for some \(c>0\).
+By Lusin's theorem for maps into \(L^1\), keep compact
+\(T_i\subset X_i(K)\), losing less than \(\epsilon\) in each position
+box, on which \(x\mapsto m_i(x,\cdot)\) is continuous in \(L^1\).
+At any such \(x\) the conditional probability of another position
+outside its \(T_j\) is \(O(\epsilon)\) by the uniform fiber Jacobians.
+All constants in this loss estimate were fixed before choosing
+\(\epsilon\).
+
+If the restrictions to the \(T_i\) are not all Lipschitz then
+\[
+ M(r)=\max_i\sup_{a,b\in T_i}
+     |u_i(b)-u_i(a)|/\max(r,|a-b|)\longrightarrow\infty .
+\]
+Use a maximizing pair \(x,x'\) at a fixed label along a subsequence
+and increase \(r\) to their separation if larger. This leaves the
+maximum unchanged and \(r\to0\). Extend each component boundedly,
+with increments bounded by \(C M(r)\max(r,t)\) at distance \(t\)
+for all \(r\). Indeed the supremum over distinct pairs of
+\(|u_i(a)-u_i(b)|\min(1,t/|a-b|)\) is a continuous subadditive
+modulus at zero with this bound. Take the infimum of prescribed values
+plus the modulus of distance, and truncate.
+
+Compare the equations at \(s=s_i(x,y)\) and
+\(s'=s_i(x',y+r v)\), with \(y\) distributed by \(m_i(x,\cdot)\)
+and \(v\) independent and uniform on the unit ball. Except for
+probability \(O(\epsilon)+o(1)\), both points belong to \(K\) with
+all positions in their chosen \(T_j\). For this use the overlap of
+the two conditional densities, which have \(L^1\) difference \(o(1)\)
+uniformly in \(v\) by compactness and translation continuity. Divide
+the difference of the equations by \(M(r)r\) and multiply by \(L_i^t\).
+The direct phase term tends to zero. Uniform first-order expansion
+and the bounds on the normalized increments allow integration over
+the entire box with error \(O(\epsilon)+o(1)\). The \(i\)-term is
+\(G_i(x)\) applied to a unit vector.
+
+Every other integral tends to zero. To see this, pass to
+\(x\to x_*\in T_i\), \((x'-x)/r\to w\). For \(G=G_{ij}\) change
+variables to
+\[
+        t=G(x,y),\qquad h=\{G(x',y+rv)-G(x,y)\}/r .
+\]
+The absolute Jacobian is the product of the two absolute fiber
+Jacobians, by subtracting the first row block and scaling. The limiting
+map is \((G(x_*,y),D_xG(x_*,y)w+D_yG(x_*,y)v)\). The weights,
+including the conditional densities, converge in \(L^1\) before and
+after this change. Before it one uses continuity on \(K\) and
+\(L^1\) continuity of the densities. After it, approximate the limiting
+weight by continuous compactly supported weights on boxes. Invert
+first in \(y\), then in \(v\). On interior images the inverses and
+their Jacobian factors converge by uniform invertibility. Limiting
+boundaries are null by Fubini and the affine second map. Bounded
+Jacobians and approximation give the claim. Finally
+\((u_j(t+rh)-u_j(t))/(rM(r))\) tends weakly to zero against these
+weights on bounded ranges. For smooth tests shift the translation
+onto the test to gain \(r\), then approximate in \(L^1\) using the
+uniform bound. This contradicts \(c\le O(\epsilon)+o(1)\) for
+sufficiently small fixed \(\epsilon\). Lipschitz extension, almost
+everywhere differentiation and the first-order Whitney theorem on
+compact restrictions of uniform differentiability give the claimed
+representatives. \end{proof}
+
+\begin{lemma}[Products] Choosing at every label a finite list in
+\(E_i\) independent over \(J_i\), the products obtained by taking
+one entry from each label are independent over \(C\). Equivalently,
+multiplication into \(\mathcal M\) is injective on the tensor product
+over \(C\) of the algebras \(C\otimes_{J_i} E_i\).
+
+\end{lemma}
+\begin{proof} Enlarge or change bases to include 1. Locally call a list
+independent if it has no dependence by individual \(C^1\) coefficients
+on any positive restriction. Reduce lists on pieces to independent
+sublists containing 1 by solving one relation at a time. If there is a
+product dependence with \(C^1\) phase coefficients among such locally
+independent lists, minimize the total number of nonconstant slots,
+allowing positive restrictions and new lists. Localize to compact data
+with continuous entries on their projections and a nonzero coefficient
+array throughout. Write at one site, with \(u_0=1\),
+\[
+               \sum_{a,\gamma} c_{a\gamma}(s)u_a(X_i) v_\gamma(s)=0
+\]
+where \(v_\gamma\) denotes the remaining products. The partial row
+in the nonconstant slots must meet Lemma A.1. Otherwise on a positive
+set of fibers choose a unit vector \(b(x)\) for which the row vanishes
+on a positive subfiber. For measurability, fix a positive lower
+threshold for the measure of zeros. The graph is compact by upper
+semicontinuity on the compact data. Successive first closed boxes
+from finite nested covers, with diameters tending to zero, give a
+measurable choice by compact projection.
+
+Restrict where \(b_l\ne0\), and divide the row relation by this
+entry. It now has a constant slot and strictly fewer nonconstant slots
+at \(i\). Reduce the ratios to an independent sublist. Minimality
+forces every resulting coefficient to vanish. In particular the
+constant coefficient gives
+\(\sum_{a>0} d_a(X_i)c_{a\gamma}=0\) for each \(\gamma\), with
+individual \(C^1\) functions and \(d_l=1\). Eliminate row \(l\) from
+the original equation. The remaining list is 1 and
+\(u_a-d_a u_l\) for \(a\ne0,l\). It stays independent by substitution,
+and some remaining coefficient is nonzero. This is a contradiction.
+Thus every nonempty label satisfies the averaging lemma, which makes
+its slots individually \(C^1\) on a positive piece, also impossible.
+
+For the field assertion perform the sublist reductions on a countable
+cover. Only finitely many patterns of surviving slots are possible.
+An actual deletion on a filter member would give an individual
+dependence by the piecewise coefficients. The full pattern therefore
+survives and all coefficients vanish. The same proof works over any
+subfield of \(C\) containing the \(J_i\). \end{proof}
+
+\subsection{A projected remainder estimate}
+
+The values of the slots below may have only first derivatives. A
+bound for the total output will control only those components of the
+individual Taylor remainders that the output detects.
+
+An explicit computation below has the following triangular form. Take
+finitely many \(C^1\) individual slots \(U_i(X_i)\), grouped by label,
+and \(C^2\) explicit maps
+\[
+ X_i=\chi_i(s,U_1(X_1),\ldots,U_{i-1}(X_{i-1})),\qquad
+ F=F(s,U_1(X_1),\ldots,U_N(X_N)).
+ \tag{20}
+\]
+Here and below the equalities need hold only on the measured piece.
+For a piecewise \(C^1\) weight matrix \(a\) assume
+\[
+      a\,dF=0,\qquad a(s)(F(t)-F(s))=O(|t-s|^2). \tag{21}
+\]
+Bounds may be localized to countably many compact restrictions. Denote
+by \(L_i(s)\) the change in \(aF\) from adding a slot increment at label
+\(i\), propagated by the first derivatives of the later formulas, with
+the weight and initial phase fixed. In particular \(L_i\) has no
+factor \(DU_i\). More explicitly, for an increment \(h\) set
+\(w_i=h\), then recursively put
+\[
+ w_j=DU_j\sum_{i\le k<j}(\partial_{U_k}\chi_j)w_k\quad(j>i),
+ \qquad L_i h=a\sum_{j\ge i}(\partial_{U_j}F)w_j.
+\]
+All partials on the right treat the slots as independent arguments.
+
+Extend each individual partial derivative of \(J_i\) to a derivation
+\(D_{ip}\) of \(E_i\) by assigning zero on a transcendence basis and
+using separability for algebraic elements. These derivations are not
+assumed to commute. The estimate needed is
+\[
+            L_i [D_{ip},D_{iq}] U_i=0 . \tag{22}
+\]
+We give the details, in particular the step across gaps of measured sets.
+
+On a positive restriction fix the dimension of each common kernel
+\(K_i(x)\) of \(L_i\) almost everywhere on the fiber \(X_i=x\),
+maximizing the sum of the dimensions under further positive restrictions.
+These kernels are measurable by the integrated Gram matrix. Up to null
+sets they can only increase on restriction, so the maximization is
+valid. On almost every fiber no vector outside \(K_i\) is killed on a
+positive subfiber. Otherwise choose an extra perpendicular unit vector
+and restrict to its zero subfiber, using the compact selection argument
+of Lemma A.2 after Lusin restriction of the kernel frames.
+
+Expand the finite list of entries of \(DU_i\) in an individual basis
+beginning with 1 as
+\(A_{i0}+\sum_{\nu>0}h_{i\nu}A_{i\nu}\), with individual \(C^1\)
+coefficients on pieces. The first identity in (21) is polynomial,
+affine in each of the matrices \(DU_i\) separately, since indices in
+each chain-rule term strictly increase. Its remaining coefficients
+are \(C^1\) in phase. Lemma A.2 separates the monomials. Formally
+differentiating this polynomial in \(h_{i\nu}\) consequently gives
+\(L_i A_{i\nu}dX_i=0\). Full row rank of \(dX_i\) puts the image
+of \(A_{i\nu}\), \(\nu>0\), in \(K_i\).
+
+The kernels themselves have individual \(C^1\) frames. Choose a
+measurable basis in column echelon form with a fixed identity minor.
+For a column \(b\), expand its entries in a basis of individual
+functions beginning with 1. In \(L_i b=0\), expand the later derivatives
+as above. Separation shows that the constant coefficient column of
+\(b\) is in the kernel, with the same identity-minor entries, hence
+is \(b\) itself. This proves the assertion. Take orthonormal row
+frames \(N_i\) annihilating the kernels by ordinary Gram--Schmidt.
+Then
+\[
+          N_i DU_i=N_i A_{i0},\qquad L_i=\widetilde L_i N_i ,
+\]
+where the first expression has individual \(C^1\) representatives
+and \(\widetilde L_i=L_i N_i^t\) satisfies the fiber condition of
+Lemma A.1. Empty row frames need no estimate. All these reductions
+can be made on a countable cover, with only finitely many choices
+of ranks and surviving slots.
+
+Write \(R_i(a,b)=U_i(b)-U_i(a)-DU_i(a)(b-a)\). Taylor expansion of
+the \emph{explicit} maps in (20), inserting the exact individual remainders
+in order, gives
+\[
+ \sum_i\widetilde L_i(s)N_i(X_i(s))R_i(X_i(s),X_i(t))=O(|t-s|^2).
+ \tag{23}
+\]
+Indeed all increments are \(O(|s-t|)\), and (21) cancels the
+first-order terms. We claim that on pieces
+\[
+                    |N_i(a)R_i(a,b)|\le C|a-b|^2 . \tag{24}
+\]
+
+Use the compact trimming, Gram bound and \(T_i\) from Lemma A.1 for
+\(\widetilde L_i\). If (24) fails, maximize
+\[
+       M(r)=\max_i\sup_{a\ne b\in T_i}
+        \frac{|N_i(a)R_i(a,b)|}{|a-b|\max(r,|a-b|)} .
+\]
+For fixed \(r\) the quotient extends to zero on the diagonal. Increase
+\(r\) if necessary as before so a maximizing pair \(x,x'\) has
+\(d_0=|x-x'|\le r\), with \(M(r)\to\infty\). Compare
+\(s_i(x,y),s_i(x',y)\) in (23) with the same \(y\), dividing by
+\(M(r)r d_0\). On successful pairs the quotients are bounded.
+The right-hand side tends to zero. Multiply by
+\(\widetilde L_i^t\) and integrate. The left contribution at \(i\)
+is the integrated Gram matrix on a unit vector, up to a loss
+\(O(\epsilon)+o(1)\).
+
+For clarity, on another label write \(a,b\) for the two positions.
+Take the usual Whitney extension \(U^*\) of the full first jets on
+its compact good set, using affine polynomials at nearest good points
+on a Whitney decomposition of the complement. At a point \(z\) on
+the segment from \(a\) to \(b\) the bound for
+\(N(a)(DU^*(z)-DU(a))\) is \(O(r)\) on the good set and
+\(O(r(1+M(r)))\) elsewhere. For the former use the Lipschitz bounds
+on \(N, N DU\). For the latter, let \(\eta\) be the distance to
+the set. Active affine jets are based at \(p,q\) within \(O(\eta)\)
+of \(z\). After projection by \(N(a)\) their slope difference is
+\(O(r)\). Their value difference at \(z\) is bounded by
+\[
+          C M(r)\eta\max(r,\eta)+C r\eta ,
+\]
+by the definition of \(M\) and the cost of replacing \(N(p)\)
+by \(N(a)\). The partition derivatives sum to zero, have size
+\(O(1/\eta)\), and have bounded overlap. This proves the two bounds.
+
+By integration the normalized remainder is bounded by \(C/M(r)\)
+plus a constant times the fraction of the segment outside the good
+set. The latter has vanishing integral over successful pairs. Indeed
+the maps of \(y\) to the interpolated positions
+\((1-t)G_{ij}(x,y)+t G_{ij}(x',y)\) and the initial positions
+converge in \(C^1\) to the same fiber map, uniformly for \(0\le t\le1\)
+on a subsequence. Uniform inverse Jacobian bounds and approximation
+of the good-set indicator in \(L^1\) by continuous functions imply
+vanishing \(L^1(dy)\) difference of the indicators. At successful
+pairs the starting indicator is one. This proves the assertion on
+averages. The positive Gram bound gives the same contradiction as
+in Lemma A.1, proving (24).
+
+For one row \(N\) let \(b=N DU\), with both \(b,N\) individually
+\(C^1\) on the piece. At a density point (24) implies
+\[
+ \partial_p b_q-\partial_q b_p
+       =(\partial_p N)\partial_q U-(\partial_q N)\partial_p U. \tag{25}
+\]
+Indeed subdivide the four sides of a coordinate square of side
+\(t\) into \(4l\) steps in total. For fixed \(l\) displace each node
+by \(o(t)\) to a good point by density, closing the polygon exactly.
+The sums of \(b\,\Delta x\) and \(N\,\Delta U\) at left endpoints
+differ by at most \(C t^2/l+o(t^2)\) by (24). Constant parts telescope
+in both. Divide by \(t^2\), let \(t\to0\) and then \(l\to\infty\).
+The two remaining linear integrals on the unit square give (25).
+Applying the extended derivations to \(b=N DU\) now gives
+\(N[D_p,D_q]U=0\) by (25), which proves (22). In particular this
+argument does \emph{not} claim that the commutator annihilates the
+individual slope.
+
+For clarity about the passage to the field, the compact estimates
+may first be made on subpieces of any positive restriction, with
+one choice of the finite representatives there. Maximizing the
+fiber kernel dimensions can be repeated on the remainder. Take a
+countable cover modulo null sets by such good pieces, and partition
+by the finitely many frame sizes. On the chosen size class the
+rows \(N\) and \(b\) used in (25) are single piecewise entries of
+\(J_i\), obtained by pasting their representatives. The differentiated
+identity (25) holds almost everywhere on those pieces and hence
+in the field. This requires no countable completeness of the
+ultrafilter.
+
+\subsection{Recovering the first data, without commuting derivations}
+
+Use \(H_0\subset C\) generated by the initial line parameters, the
+\(J_i\), all positions and slopes, all oriented lines, and the finitely
+many smooth algebraic normalizations for unit vectors and transverse
+frames. Use \(H=H_0(E_i:\ i\text{ retained})\). For every omitted
+position the following stronger triangular statement holds. The position
+and slope can be obtained algebraically, using simple-root choices, from
+the initial line and individual \(J_i\) entries at \emph{earlier} retained
+sites. The resulting explicit expressions in the slots are \(C^2\)
+on local branches.
+
+Here are the details by induction. At a retained site use implicit
+transverse intersection with its \(C^2\) graph. The outgoing ray uses
+the individual slope as a slot. For earlier omissions use their
+already obtained formulas. First differentials of this calculation
+involve rational functions of finitely many entries of the \(E_i\)
+over the preceding first data and \(J_i\). Indeed the differential
+of a graph intersection uses just its slope, and a simple algebraic
+root can be differentiated by division by its nonzero polynomial
+derivative. Invert a full line Jacobian when changing the initial cut.
+
+Let \(B\) be the next omission and \(A\) a deficient earlier retained
+partner. Work from the line just after \(A\) to the line just before
+\(B\). The differential \(J\) of this change is symplectic by the line form
+calculation in Section 2.
+Use the two-form
+\(\omega((q,p),(q',p'))=q\cdot p'-q'\cdot p\), with projected
+displacement and angular change measured at fixed feet on the two
+lines. Changing the foot adds a scalar times the angular component
+to displacement and preserves the form. The pencil of variations
+through \(A\) maps to a Lagrangian subspace with columns
+\(\binom{Q}{V}\). Write \(b\) for the signed distance to \(B\)
+from the output foot. Then \(J_b=Q+bV\) has a kernel of dimension
+\(r>0\), exactly the pair deficiency by transverse projection.
+The restriction of \(V\) to this kernel is injective. Isotropy
+puts its image in \((\operatorname{im}J_b)^\perp\), hence onto it.
+Splitting domain and range by these spaces shows that
+\(\det(J_b+t V)\) vanishes at zero to order exactly \(r\).
+Indeed the first nonzero coefficient is up to sign the product of
+the determinant on the complementary space and that of this restriction.
+
+Consequently the polynomial \(\partial_b^{r-1}\det(Q+bV)\) has the
+actual \(b\) as a simple root. Clear denominators independent of the
+root variable. Reduce the finitely many products of individual
+derivatives at each retained label to independent lists over \(J_i\).
+The actual \(b\) is \(C^1\) in phase. Lemma A.2 therefore gives zero
+at \(b\) for every coefficient polynomial on the product basis.
+Some coefficient polynomial has nonzero derivative there. This yields
+the desired simple-root formula, and the position follows. Differentiate
+the formula once and solve \(dz_B=g_B^t dX_B\) on a full minor for
+each component of \(g_B\). After clearing denominators this gives a
+linear equation in that component with coefficients of the same kind.
+Since \(g_B\) has a \(C^1\) phase representative, separate again.
+Some leading coefficient is nonzero, recovering the slope and then
+the outgoing line. This proves the induction. Localizing to simple
+root branches requires only countably many boxes. Thus every finite
+list in \(H_0\) has explicit formulas (20), and actual first phase
+derivatives map \(H_0\) into \(H\).
+
+Extend the true phase derivatives from \(H_0\) to \(H\) by
+\[
+              \delta_t e=\sum_p(\partial_t X_{ip})D_{ip}e ,
+                        \qquad e\in E_i. \tag{26}
+\]
+The prescriptions agree on \(J_i\). Lemma A.2 makes the tensor
+product over \(H_0\) injective, so the product rule respecting the
+balancing relations, then the quotient rule, define these derivations.
+Call their \(H\)-span horizontal. No commutation has been used.
+
+We spell out the additional variations that are allowed. For an
+individual derivation \(Z\) on \(E_i\), an individual lift restricts
+to \(Z\) there and satisfies
+\[
+             W e=\sum_p (W X_{jp})D_{jp} e,\quad e\in E_j,\ j\ne i.
+ \tag{27}
+\]
+First lift \(C_{ipq}=[D_{ip},D_{iq}]\) with the initial line fixed.
+It kills \(X_i\) and \(z_i\) by symmetry of the actual Hessian.
+Propagate its change of individual slots in (20) by the first
+differential and (27). This fixes all earlier data and \(X_i\)
+itself. The resulting change of any output in (21) paired with its
+weight is exactly \(L_i C_{ipq}U_i=0\) by (22). For the retained intersection itself the incoming line and the
+graph determine the position by transversality. The same differentiation
+is forced by \(Wz_i=g_i^t WX_i\), so the use of the graph in the
+explicit map agrees with the prescribed action on its height slot.
+In particular every polynomial relation among generators of \(H_0\) is respected, by
+using that relation as the output with weight 1. Thus we have a
+derivation into \(H\), extended to the whole field by Lemma A.2.
+Call it a separate commutator lift.
+
+At every site, retained or omitted, use
+\[
+      \theta_j=dz_j-g_j^t dX_j,\qquad
+      \alpha_j=n_j\cdot dP_j,\qquad
+      \tau_j=(u_{j-1}-u_j)\cdot dP_j=2c_j\alpha_j .
+\]
+Here \(d\) applied to field entries means evaluation on derivations.
+The three forms are proportional by nonzero factors. All vanish on
+horizontal derivations and \emph{on each separate commutator lift}.
+For the latter use (21) with output \((z_j,X_j)\) and weight
+\((1,-g_j^t)\), by the actual quadratic remainder of the \(C^2\)
+height, followed by (22). This assertion concerns the contact
+equation only. At a retained site that lift may change the normal.
+
+Let \(\mathfrak{l}\) be the \(H\)-linear Lie space generated by the
+horizontal derivations and the separate commutator lifts, and
+\(\mathfrak{l}_i\) the analogous \(E_i\)-linear Lie space generated
+by the \(D_{ip}\). Every member of \(\mathfrak{l}_i\) admits an
+individual lift in \(\mathfrak{l}\). For the generators this follows
+from full rank of \(dX_i\). For a bracket of two lifts \(U,V\), the
+error relative to (27) at \(j\ne i\) is
+\[
+              \sum_{p,q}(U X_{jp})(V X_{jq}) C_{jpq}. \tag{28}
+\]
+Subtract the corresponding separate lifts. Since this can change the
+restriction at \(i\) only horizontally, restore it by a horizontal
+correction using the rank of \(dX_i\). This proves closure under
+brackets, and linear combinations lift directly.
+
+The horizontal space and the individual lifts span \(\mathfrak{l}\).
+Indeed by the product rule a restriction to any \(E_i\) is an
+\(H\)-linear combination of individual Lie elements. Subtract lifts
+of their vertical parts \(Z-\sum_p (Z X_{ip})D_{ip}\), which are
+zero on the position coordinates. At other retained sites these
+subtractions are horizontal. The resulting derivation is horizontal
+on each \(E_i\). Subtract its horizontal change of initial phase.
+It then vanishes by successive graph incidence at retained sites and
+the triangular algebraic recovery at omitted ones. The same argument
+shows that two lifts of the same individual element differ by a
+horizontal change.
+
+Finally, the perimeter \(P=\sum l_i\) satisfies
+\[
+                          dP=\sum_j\tau_j \tag{29}
+\]
+on all derivations, since unit direction changes contribute zero.
+Each generator of \(\mathfrak{l}\) kills \(P\), so the entire Lie space
+kills it. This conclusion uses the derivative of a function. In general
+a one-form that vanishes on generators need not vanish on their brackets.
+
+\section{Formal graph restriction and real specialization}
+
+We first integrate the possibly noncommuting derivations in a
+fixed order. This produces more parameters than a line has. We then
+impose a graph condition separately at each retained occurrence,
+using (19) to obtain all the other graph conditions. Finally we
+specialize a differential field, since an arbitrary ordered field of
+coefficients need not embed in the reals.
+
+\paragraph{Formal parameters.}
+Use the Lie spaces enlarged in Section 3. For retained \(i\) let \(q_i=(X_i,z_i,g_i)\) and let \(r_i\) be the
+rank of the span of \(Zq_i\) for \(Z\in\mathfrak{l}_i\). This is also
+the rank over \(H\) on \(\mathfrak{l}\) by the lifting and spanning
+properties. Take \(r_i-m\) additional coordinates \(y_i\) among
+height and slope that together with \(X_i\) realize the rank. Use
+the following list of \(R=2m+\sum_i(r_i-m)\) rows at the center:
+the initial line \(s\) and the corrected rows
+\[
+         \bar y_i=y_i-B_i X_i,\qquad B_i=(D_{ip}y_i)_p
+                      \quad\text{frozen at the center}.
+\]
+This is a linear operation on series after varying the entries. The
+corrected rows vanish to first order on horizontal variations, and
+each block vanishes to first order on lifts from other sites. Their
+joint rank is \(R\) by the individual rank choices. Pick
+\(W_1,\ldots,W_R\in\mathfrak{l}\) realizing it, the first \(2m\)
+horizontal, the rest corrected to fix \(s\).
+
+For each entry of \(H\) form its series under
+\[
+             \mathcal T=\exp(t_1 W_1)\cdots\exp(t_R W_R)
+                         :H\longrightarrow H[[t]] .
+\]
+This is a ring map by Leibniz' rule. The derivations need not
+commute. Conjugating each differentiated factor by the later ones
+writes each formal partial as the image under \(\mathcal T\) of a
+series of linear combinations of iterated brackets. This follows by
+differentiating the conjugation in one variable and comparing
+coefficients. Hence all linear form identities on \(\mathfrak{l}\),
+in particular (19), hold for ordinary formal differentials after
+mapping their coefficients. Likewise the differential of each
+\(q_i\) has rank at most \(r_i\) over the series fraction field:
+express the original changes in a fixed basis of \(r_i\) columns and
+map the coefficients. The chosen central minor is a unit.
+
+Subtract central values wherever formal variables are introduced.
+The list \((s,(\bar y_i)_i)\) gives formal coordinates by the inverse
+function theorem. For each individual site complete
+\((X_i,\bar y_i)\) to another coordinate system. All remaining
+components of \(q_i\) depend just on these \(r_i\) coordinates,
+because their derivatives in the complementary directions vanish
+by the rank bound. Denote this individual formal manifold by \(M_i\).
+
+\paragraph{An integral graph with prescribed tangent.}
+Here is an explicit way of choosing a formal graph inside each \(M_i\).
+Drop the subscript. In coordinates \((x,z,g)\) let
+\(\theta=dz-g^t dx\). The central tangent space contains the
+\(m\)-plane \(\Lambda\) given by
+\[
+              dz=g^t dx,\qquad dg=H_* dx ,
+\]
+where \(H_*\) is the actual symmetric Hessian. This plane is Lagrangian
+in the \(2m\)-dimensional contact hyperplane for \(d\theta\).
+If \(\theta\) is zero on the central tangent to \(M\), its evaluations
+on the individual Lie space are zero as field identities. The series
+map and submersion therefore make it identically zero on \(M\).
+Then \(d\theta\) also vanishes there, so \(r=m\) and \(M\) is
+already a graph with slope.
+
+Otherwise write \(r=m+k+1\) and let \(C_M\) be the rank \(m+k\)
+kernel of \(\theta|_{TM}\). Its symplectic orthogonal inside the
+ambient contact plane at the center lies in \(\Lambda\) and has
+dimension \(m-k\). Thus \(d\theta|_{C_M}\) has rank \(2k\).
+The rank persists formally. Indeed after pulling back to the
+full series family the same Lagrangian plane formula with the
+mapped Hessian is present by the basis-of-columns argument applied
+to \(D_{ip}q_i\). This kills all larger minors, and pullback by
+the formal submersion is injective. A central nonzero minor is a unit.
+
+The kernel \(N\) of \(d\theta|_{C_M}\) is involutive. A field \(Y\)
+in it has \(\mathcal L_Y\theta=\iota_Y d\theta\) proportional to
+\(\theta\) on \(M\). It therefore preserves \(C_M\) and rescales
+\(d\theta\) there infinitesimally, preserving its kernel. Split
+\(x=(x',x'')\), with the corresponding dual splitting of \(g\), so
+the central \(N\subset\Lambda\) projects onto the first \(m-k\)
+directions. The list \((x,z,g'')\) gives coordinates on \(M\).
+A vector in the kernel of its central projection could change only
+\(g'\) and would belong to \(C_M\). Pairing against \(N\) forces
+that change to vanish. On the slice \(x'=x'_0\), take \(z\) to be
+the quadratic in \(x''\) with its prescribed central value, slope and
+Hessian block, and set \(g''\) to its gradient. This slice annihilates
+\(\theta\) and has the corresponding tangent from \(\Lambda\).
+Flow it formally along the frame of \(N\) projecting to the coordinate
+frame of \(x'\). These fields commute because their brackets lie in
+\(N\) and project to zero. The flows preserve the contact kernel.
+The result is an \(m\)-dimensional graph with tangent \(\Lambda\)
+and \(\theta=0\), including the extreme cases \(k=0,m\).
+
+Return to all retained sites. Each graph is described by
+\(\bar y_i=\psi_i(X_i)\) with zero central derivative of \(\psi_i\)
+by the frozen correction. Imposing these equations simultaneously
+has identity Jacobian in the \(\bar y\) variables at the center.
+The resulting formal family has \(2m\) parameters \(s\) and the
+original horizontal tangent at the center. All retained contact
+forms vanish identically. The span statement makes every omitted
+contact form vanish too. Each \(X_j\) has full central rank, so in
+coordinates extending it the equation \(dz_j=g_j^t dX_j\) says exactly
+that the height depends only on \(X_j\) and has slope \(g_j\). All
+incidence, reflection and closing identities persist by the ring map.
+The formal intersections are the intended ones by transversality.
+
+\paragraph{Real coefficients.}
+It remains to pass from the ordered field \(H\) to real formal series.
+Embed the parameter series in an iterated Laurent series field ordered
+by successive positive infinitesimals. Use the differential subfield
+over \(\mathbb Q\) generated by the finitely many entries of these
+positions, slopes, line coordinates, unit velocities, lengths and
+fixed chart data, with the ordinary commuting partials. We need an
+ordinary field embedding into \(\mathbb R\) preserving only finitely
+many strict signs, including those of lengths and the nonzero minors
+and denominators.
+
+For completeness rank the derivatives of the generators by total order,
+then lexicographically by multi-index and generator. The ranking is
+preserved by adding a common multi-index. When a derivative is algebraic
+over its predecessors, choose a cleared polynomial with nonvanishing
+derivative in that entry. Differentiating expresses every strict
+componentwise successor of that entry rationally over its own
+predecessors, by induction. The upward closed sets of dependent
+indices have only finitely many minimal elements for each generator:
+an infinite sequence of multi-indices has an infinite componentwise
+nondecreasing subsequence by extraction one coordinate at a time.
+Take a finite initial segment including these equations, nonvanishing
+derivatives, required tests and their denominators. The rest of the
+field is purely transcendental over this initial field, since beyond
+it every dependent entry is rational over earlier entries.
+
+We do not specialize the whole field \(H\) or demand preservation
+of its ordering. We retain just the designated signs.
+The initial field is finite separable over a finite rational function
+field over \(\mathbb Q\). Use a primitive element and its simple
+minimal polynomial. The finite set of strict conditions and that
+simple root exist in a real closed extension, hence over the reals by
+real closed field transfer. Continue the simple root locally and choose
+the independent parameters algebraically independent over \(\mathbb Q\)
+in this neighborhood, avoiding countably many proper polynomial
+zero sets. Irreducibility over the rational function field gives an
+embedding. Extend it by sending the remaining countably many independent
+elements to algebraically independent reals over the image. With this
+embedding \(\phi\), the assignment
+\[
+              a\longmapsto\sum_\nu\phi(\partial^\nu a)
+                                  \frac{\xi^\nu}{\nu!}
+\]
+is a differential ring map by the product rule. In particular, the identities \(dz_i=g_i^t dX_i\) survive
+coefficient by coefficient, as do all algebraic identities. The initial parameters
+become \(\phi(s)+\xi\), and the preserved signs ensure the required
+central ranks, incidences and positive flights. Recover graph series
+as above, over coordinate hyperplanes after regraphing if necessary.
+The initial and final oriented lines agree. Their action equals
+\[
+         \sum_j (u_{j-1}-u_j)\cdot P_j
+            =\sum_j u_j\cdot(P_{j+1}-P_j)=\sum_j l_j>0
+\]
+at the real center. This completes the proof of Theorem~1. \(\square\)
+
+\section{Realization on a bounded smooth table}
+\begin{proof}[Proof of Theorem~2]
+Fix the partition of the visits into equal vertices on
+a positive piece before applying Theorem 1. Use one graph chart
+and the same orientation at all visits to a given vertex. Equality
+of the positions and first data in such a block is a field identity,
+so it persists throughout Appendix B. Since the common \(X_i\)
+is a submersion, two height series evaluated on it agree only if
+the graph series themselves agree. This takes care of repeated visits
+even when individual occurrences were treated differently in the
+greedy selection.
+
+In the real specialization also require distinct vertices to
+have positive squared separation. For every nonincident vertex
+\(Q\) and edge from \(A\) to \(A+v\), put
+\(t=(Q-A)\cdot v/|v|^2\). The distance squared to the closed
+segment is positive on the measured family. Use the three cases
+\(t\le0,\ 0<t<1,\ t\ge1\), and keep the signs of the corresponding
+comparisons and the positive distance squared to the nearer
+endpoint or to \(A+t v\), as appropriate. Equalities in the field
+persist identically. These are only finitely many tests of signs
+and nonzero denominators. Hence the specialized real polygon has
+no extraneous vertex on an edge, and every incident half-edge
+pointing away from its vertex enters the strictly inward half-space.
+The positivity of the original lengths rules out a zero edge.
+
+At each distinct vertex choose Euclidean coordinates based there
+with inward last axis, and regraph the common formal jet. By the
+classical Borel extension theorem choose a smooth graph with those
+Taylor coefficients, of height and derivative zero at the origin.
+Choose small disjoint balls at the vertices missing nonincident
+edges. Inside each put a smaller closed ball on the exterior side
+of the tangent plane and tangent at the vertex. Replace its upper
+cap near the vertex by the chosen smooth graph, with a smooth
+cutoff back to the sphere. For a fixed small sphere both heights
+are \(O(|X|^2)\), so for a sufficiently small cutoff radius this
+cap stays below all the incident half-edges except at their common
+vertex. Indeed these half-edges have inward height at least a
+positive constant times distance to the vertex. The modified
+upper cap stays above the lower cap, is smooth across the seam,
+and bounds a smooth ball with the remaining sphere.
+
+Remove the closed modified balls from a large open ball containing
+the polygon and all modifications. The resulting table is bounded,
+connected and smooth. Connectivity follows by detouring around the
+finitely many disjoint interior balls in their disjoint neighborhoods.
+All marked flights are first flights. Transversality near the vertices
+and positive clearance on compact middle segments give the same
+branches on nearby rays. The Taylor series of each actual intersection
+and reflection is its formal one by uniqueness in the implicit function
+theorem. The use of a line chart or the local collision chart is
+immaterial, since smooth local conjugacy preserves a flat identity.
+This proves the theorem. \end{proof}
+
+\section{The determinant obstruction and its sharpness}
+We prove Theorem~3 directly at a single orbit. We index positions
+from zero and identify the last position with the first.
+\subsection{The sign of the product of consecutive pairings}
+
+Use the horizontal symplectic tangent space of the initial line,
+now over the reals at the given orbit. Let \(\mathcal L_i\) be
+the row space of the position differential. These are Lagrangian
+subspaces of the dual, identified with \(L_i\) by the symplectic
+form. Define the skew pairing on rows by transporting \(\Omega\)
+through this identification. If \(x,y\) are rows in a line chart
+with symplectic matrix \(J_0=\left(\begin{smallmatrix}0&I\\-I&0
+\end{smallmatrix}\right)\), their pairing is \(xJ_0 y^t\).
+For ordered row bases \(F_i\) of the \(\mathcal L_i\), write
+\([F_i,F_j]\) for the matrix of these pairings. The sign
+\[
+                 \operatorname{sgn}\prod_{i\bmod q}
+                                  \det [F_i,F_{i+1}] \tag{D1}
+\]
+is independent of the bases, since each change contributes a
+squared determinant. All factors are nonzero by adjacency.
+
+Let \(R_i=I-2n_i n_i^t\). Starting with any orthonormal frame
+\(Q_0\) of \(u_0^\perp\), use \(Q_i=R_i Q_{i-1}\) along the orbit.
+Write \(Y_i=Q_i^t dP_i\) for a row basis and \(V_i=Q_i^t du_i\).
+The incoming and outgoing projections of \(dP_i\) agree in these
+frames because the displacement is tangent. We have
+\(Y_{i+1}=Y_i+l_i V_i\) by free flight. Thus
+\([Y_i,Y_{i+1}]=l_i I\), since \(Y_i,V_i\) are the canonical
+displacement and direction components at the base point of that
+flight. But \(Y_q=U Y_0\), \(U=Q_q^t Q_0\), by the identity
+return differential. The product \(R_q\cdots R_1\) fixes \(u_0\)
+and has determinant \((-1)^q\). Its restriction to \(u_0^\perp\)
+has this same sign, so \(\det U=-1\). Replacing \(Y_q\) in the
+last pairing by \(Y_0\) makes (D1) \emph{negative}.
+
+The space \(I_i=\mathcal L_i\cap\mathcal L_{i+s}\) has dimension \(r_i\).
+The two spaces \(I_i,I_{i-s}\) at \(i\) have zero intersection,
+since \(i-s=i+s+1\bmod q\), and consecutive position spaces are
+complementary. This gives the inequalities. If they were all
+equalities, \(r_i=r_{i-2s}=r_{i+1}\), so every dimension is \(m/2\).
+Choose bases \(E_i\) of \(I_i\) and put \(F_i=(E_i,E_{i-s})\)
+by stacking rows. Their consecutive pairing has block form
+\[
+ [F_i,F_{i+1}]
+   =\begin{pmatrix} A_i & *\\0&A_{i-s}\end{pmatrix},
+       \qquad A_i=[E_i,E_{i+1}].
+\]
+Indeed \(E_{i-s}\) and \(E_{i+1}\) both lie in
+\(\mathcal L_{i+s+1}\). The product of the determinants is
+\((\prod_i\det A_i)^2>0\), contradicting (D1). This proves
+the obstruction. At almost every point of a measurable fixed set
+the return differential is the identity by density, applied to its
+difference from the identity map in local coordinates. In dimension three \(m=2\), so if all pairs in
+question were deficient then every inequality would be an equality.
+
+\subsection{A realization with three or more transverse coordinates}
+
+Take a planar regular \(q\)-gon with unit sides. Use its radial
+outward normals at the vertices. Specular reflection holds. In
+the transported frames choose the first coordinate in the plane
+and the remaining ones perpendicular to it. The return twist is
+\(U=\operatorname{diag}(-1,1,\ldots,1)\), since every reflection
+fixes the perpendicular directions. Let \(\varepsilon_j\) denote
+the signs on its diagonal.
+
+The pairs \(\{i,i+s\}\) form a cycle of length \(q\), in order
+of addition of \(s\), because \(\gcd(s,q)=1\). Give the first
+\(q-1\) edges alternating colors 1 and 2 and the last edge color
+3. Each color class is a matching. For each coordinate \(j\)
+give the vertices scalar labels \(x_i^j\) equal precisely on the
+two ends of the pairs of color \(j\). Give distinct labels to
+all other blocks, including singletons. For \(j>3\) every label
+is distinct. Adjacent vertices in the original polygon always
+have distinct labels.
+
+Work in one coordinate and omit \(j\). Write \(D_i=x_{i+1}-x_i\)
+with cyclic labels. If necessary negate all labels so that
+\(\operatorname{sgn}\prod_i D_i=\varepsilon_j\), possible since
+\(q\) is odd. There are real nonzero \(\lambda_i\) such that
+\[
+ \lambda_i\lambda_{i+1}D_i=1,\qquad
+             \lambda_q=\varepsilon_j\lambda_0 .
+\]
+Indeed iteration gives \(\lambda_q=C/\lambda_0\) with
+\(C=\prod_{i\ {\rm odd}}D_i/\prod_{i\ {\rm even}}D_i\) for
+numbering from zero. Its sign is \(\varepsilon_j\), so use
+\(\lambda_0=\sqrt{|C|}\).
+Define two-entry rows \(y_i=\lambda_i(1,x_i)\), extended by
+\(y_{i+q}=\varepsilon_j y_i\). Each consecutive determinant is
+one, so
+\[
+                y_{i-1}+y_{i+1}=\mu_i y_i
+\]
+for some real \(\mu_i\), by taking the determinant with \(y_i\).
+For example, before sign adjustment one may take the following
+three rows of labels when \(q=7\).
+\[
+ \begin{pmatrix}
+ 0&5&6&0&4&5&6\\
+ 0&1&2&3&1&2&3\\
+ 4&1&2&3&4&5&6
+ \end{pmatrix}.
+\]
+Their products of consecutive differences are \(720,6,6\).
+Negate the first row.
+
+Now take the direct sum across the coordinates, each row using
+its own two-dimensional input. The stacked matrices \(Y_i\)
+have arbitrary joint initial values on two adjacent vertices and
+satisfy
+\[
+ Y_{i-1}+Y_{i+1}=\operatorname{diag}(\mu_i^j)Y_i,\qquad
+               Y_{i+q}=U Y_i .
+\]
+This is an actual billiard variational equation for suitable
+second fundamental forms. To check it, let
+\(T_i=Q_i^t|_{T_{P_i}\partial\Omega}\), which is invertible by
+transversality. Differentiating reflection and pairing with
+tangent vectors gives
+\[
+       V_i-V_{i-1}=-2c_i T_i^{-t}S_i T_i^{-1}Y_i .
+\]
+Together with unit flight this yields the desired equation on
+taking the symmetric form
+\[
+         S_i=-(2c_i)^{-1}T_i^t
+                   \big(\operatorname{diag}(\mu_i^j)-2I\big)T_i .
+\]
+These are independent prescriptions at distinct vertices. Realize
+them by quadratic graph caps as in Appendix C. The in-plane rays
+remain first flights and the vertices remain distinct. Arbitrary
+initial variations are covered by the adjacent-pair isomorphism.
+Since \(V_i=Y_{i+1}-Y_i\), the twist on returning rows is precisely
+undone by the transported frames for both position and direction.
+Thus the actual return differential is the identity. Each coordinate
+loses one rank at a pair exactly when its two labels agree. The
+coloring gives the asserted deficiencies and proves sharpness.
+\(\square\)
+
+This construction concerns one first differential. It supplies
+neither higher-order identity nor a positive-measure periodic family.
+
+\section{Algebraic mirrors and an unrestricted reflection}
+\begin{proof}[Proof of Theorem~4]
+Work at one period, choosing the exceptional occurrence
+and the list entry at every other occurrence, a countable choice.
+If there is no exception designate one arbitrarily. On a positive
+piece the prescribed polynomial equations at the other positions
+hold as field identities. Their gradients are parallel to the
+actual normals by density and the position ranks. A real
+irreducible polynomial with a smooth real zero is absolutely
+irreducible, since otherwise conjugate factors through a real zero
+would make it singular. For a polynomial graph the leading part
+in degree greater than one is independent of the height direction,
+so cannot be divisible by the squared norm. A linear polynomial
+also satisfies the leading-part hypothesis.
+
+Use the formal family of Appendix B over \(H\) \emph{before} real
+specialization, so the original polynomials remain fixed.
+Take the initial line just after the exceptional occurrence,
+which is legitimate by full horizontal rank and formal inversion.
+The other \(q-1\) reflections are ordinary algebraic reflections
+because of the incidence and parallelism identities. The last
+reflection is unrestricted. In the formal family the action is
+a nonzero constant \(A\in H\) because its ordinary differential is zero
+by (29) and the graph contacts, and its central value is positive.
+
+Extend the constant field to an algebraic closure \(k\) of \(H\).
+Use an affine direction chart \(v=(a,1)\) and line intercept
+\(b\), so a point of the line is \((b,0)+zv\). The \(2d-2\)
+entries of \(a,b\) are algebraically independent over \(k\)
+by full formal rank. Put \(K=k(a,b)\) and
+\(T=1+\sum a_j^2\). Let \(L\) be generated over \(K\) by
+the positions at the first \(q-1\) hits. It is a tower of finite
+extensions by choosing successive roots of the intersection
+polynomials. All reflected directions obtained from the unnormalized
+\(v\) are over this field, by the rational reflection formula
+using \(\nabla F\). Each successive line is generic, either by
+formal invertibility or by reversing on the marked incidence.
+
+The exceptional position belongs to \(L\) as well. Its two
+lines are the last reflected line and the initial line, known
+over \(L\). They intersect and are not parallel generically.
+One can discard normal incidence initially since the incoming
+angular variables at a fixed position have an absolutely
+continuous law. Then a two-coordinate minor solves for the
+intersection over \(L\). If \(v=\rho u_0\) for the initial unit
+direction \(u_0\), then \(\rho^2=T\). All the other propagated
+directions use the same scale. Compute the action by dotting
+their successive differences with the positions, using \(v\)
+again as final outgoing direction. This gives \(\rho A\in L\),
+so \(\rho\in L\).
+
+We now show \(T\) cannot be a square in \(L\). Below all dot
+products remain bilinear. The projective variety of null directions
+\(\mathcal Q=\{[w]:w\cdot w=0\}\) is irreducible since the quadratic
+form has rank at least three. In our chart, specialize \(a,b\)
+to the generic point of \(T=0\), with algebraically closed residue
+field \(k'\) containing its function field. More precisely, keep all
+but one of the \(a\)-coordinates and all intercepts at their generic
+residue values and solve \(1+\sum a_j^2=t\) formally for the last
+coordinate with its chosen nonzero residue. This embeds \(K\)
+in \(k'((t))\) with \(T\mapsto t\), since the fixed entries are
+independent and the last one is transcendental over them since
+\(t\) is. The residue line is a generic affine isotropic line.
+
+At such a line \emph{every} root for the next allowed hypersurface
+is finite and simple, its normal has nonzero square, and the
+reflected line is again generic isotropic. Indeed the incidence
+space of a marked isotropic line on the hypersurface is
+\(F^{-1}(0)\times\mathcal Q\), with the line specified by the
+marked affine point and direction. It is irreducible of dimension
+\(2d-3\), the dimension of isotropic lines. The leading coefficient
+of the intersection polynomial is nonzero at a generic null
+direction by assumption, so the projection to lines is dominant
+and generically finite. All points over a generic line are generic
+in this incidence space, since a proper closed exceptional subset has
+smaller dimension and cannot dominate. The normal has nonzero
+square generically by the smooth real point, and transversality
+holds since the null directions span the ambient vector space.
+This gives simplicity. Reflection in that normal is a birational
+involution of the marked incidence, preserving the null condition,
+so the outgoing line is generic too.
+
+Induct on the tower. Given an embedding for the preceding field,
+the next intersection polynomial has unit leading coefficient
+and all its roots simple in the residue field. Every root lifts
+to \(k'[[t]]\) by the formal implicit function theorem, exhausting
+the degree. In particular the minimal polynomial of the selected
+hit, a factor over the preceding field, has a root there. This
+extends the embedding for the actual branch, even if previous
+choices have already caused factorization. Reflection is regular
+in the residue and returns a generic isotropic line, allowing the
+next step. Thus \(L\) embeds in \(k'((t))\), where a square has
+even valuation. The valuation of \(T\) is one. This contradicts
+\(\rho\in L\) and proves the asserted nullity. \end{proof}
+
+The restriction at infinity matters for this proof. For the sphere
+\(|P|^2=1\), the line polynomial has leading coefficient \(T\).
+At an isotropic line it loses a root to infinity. The argument
+that \emph{all} branches lift to regular affine points then fails.
+Arbitrary formal graph germs need not even have a finite
+intersection polynomial over the line field.
+
+\paragraph{Scope of the finite checks.}
+The accompanying Python program tests finite examples of moving pencils,
+rank patterns, crossing weights, tensors, shape projections, switching
+identities, twisted recurrences, determinant signs and truncated root
+lifts. The proofs of the general statements are analytic. The program
+does not check the companion theorem.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{Gl}
+A.~Glutsyuk, On Odd-periodic Orbits in Complex Planar Billiards,
+\emph{J. Dyn. Control Syst.} \textbf{20} (2014), no.~3, 293--306.
+\doi{10.1007/s10883-014-9236-5}.
+
+\bibitem{GK}
+A.~Glutsyuk and Y.~Kudryashov, No planar billiard possesses an open
+set of quadrilateral trajectories, \emph{J. Mod. Dyn.} \textbf{6}
+(2012), no.~3, 287--326. \doi{10.3934/jmd.2012.6.287}.
+
+\bibitem{Ivrii}
+V.~Ya.~Ivrii, Second term of the spectral asymptotic expansion of the
+Laplace--Beltrami operator on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), no.~2, 98--106.
+\doi{10.1007/BF01086550}.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu, \emph{Finite-Order Nondegeneracy and Measure-Zero
+Periodic Trajectories for Smooth Euclidean Billiards}, preprint,
+Zenodo (2026). \doi{10.5281/zenodo.25514663}.
+\href{https://github.com/zxcipo753/ivrii-conjecture-smooth-euclidean-billiards}{Companion source repository}.
+
+\bibitem{Vor}
+Ya.~B.~Vorobets, On the measure of the set of periodic points of the
+billiard, \emph{Math. Notes} \textbf{55} (1994), no.~5, 455--460.
+\doi{10.1007/BF02110371}.
+
+\bibitem{Uniform}
+P.~Wu and Q.~Peng, \emph{Uniform Finite Regularity for Ivrii's Conjecture on Bounded Euclidean Billiards}, preprint, Zenodo (2026).
+\doi{10.5281/zenodo.25635871}.
+
+\bibitem{Matched}
+P.~Wu and Q.~Peng, \emph{Periodic billiards of class \(C^{2,1}\) in all dimensions and unconditional two-term Weyl laws for inverse-normal rough walls}, preprint, Zenodo (2026).
+\doi{10.5281/zenodo.25691594}.
+\end{thebibliography}
+\endgroup
+\end{document}
