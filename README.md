@@ -1,6 +1,8 @@
-# All-period contact reduction and measure zero of periodic trajectories for $C^2$ Euclidean billiards in all dimensions
+# All-period contact reduction and measure zero of periodic trajectories for $C^2$ Euclidean billiards in dimensions three and higher
 
-Qian Peng and Peiwei Wu · December 29, 2026
+[Qian Peng](mailto:qianpeng@student.unimelb.edu.au) (corresponding author) and Peiwei Wu · December 29, 2026
+
+[Archived article v1.0.0](https://doi.org/10.5281/zenodo.25740163) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25738844)
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py)
 
@@ -27,6 +29,17 @@ tectonic main.tex
 OMP_NUM_THREADS=1 python3 -B verify.py
 ```
 
-The deterministic script uses only the Python standard library. Its nine groups cover moving pencils, rank patterns for periods six and seven, crossing weights, abstract tensors, shape matrices, switching identities, twisted Jacobi recurrences, determinant signs and truncated lifts over a finite field. It does not prove the general theorems or check the companion proof. The bibliography is embedded in the source.
+The deterministic script uses only the Python standard library. Its nine groups test finite identities and examples. They do not prove the general theorems or check the companion proof.
 
-The manifest covers all other files, including the hidden Zenodo metadata. To check a clean copy before rebuilding the PDF, run `shasum -a 256 -c SHA256SUMS.txt`.
+- The **16,896 masks enumerated** by `rank_patterns` cover every assignment of deficient nonconsecutive pairs at periods six and seven. The table groups the masks satisfying each restriction by the minimum number of omissions over all starting cuts.
+- The **83,506 crossing incidences** in `order_checks` count crossing pairs within bit assignments on two through five labels. One assignment can contribute several pairs.
+- The **514 bit flips** in `switch_check` cover both initial bits in 256 parallel examples and one nonparallel example with explicit tangential vectors. These checks use the scalar identities from the proof.
+
+| Period | Restriction on pairs two flights apart | Masks | Counts for 0, 1, 2, … omissions |
+| --- | --- | ---: | --- |
+| 6 | At least one has full rank | 504 | 1, 33, 239, 231 |
+| 7 | All have full rank | 128 | 1, 14, 56, 56, 1 |
+
+The other groups cover moving pencils, abstract tensors, shape matrices, twisted Jacobi recurrences, determinant signs and truncated lifts over a finite field.
+
+Before rebuilding the PDF, run `shasum -a 256 -c SHA256SUMS.txt` to verify the source, PDF, script, README and citation file. The manifest excludes `.zenodo.json` and itself.

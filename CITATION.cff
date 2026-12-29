@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the article specified in preferred-citation."
-title: "All-period contact reduction and measure zero of periodic trajectories for C^2 Euclidean billiards in all dimensions"
-version: "1.0.0"
+title: "All-period contact reduction and measure zero of periodic trajectories for C^2 Euclidean billiards in dimensions three and higher"
+version: "1.0.1"
 date-released: "2026-12-29"
 authors:
   - family-names: Peng
@@ -14,7 +14,12 @@ authors:
 repository-code: "https://github.com/zxcipo753/measure-zero-periodic-trajectories-c2-euclidean-billiards-all-dimensions"
 preferred-citation:
   type: article
-  title: "All-period contact reduction and measure zero of periodic trajectories for C^2 Euclidean billiards in all dimensions"
+  title: "All-period contact reduction and measure zero of periodic trajectories for C^2 Euclidean billiards in dimensions three and higher"
+  version: "1.0.1"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25738844"
+      description: "Zenodo concept DOI for the article series (all versions)"
   authors:
     - family-names: Peng
       given-names: Qian

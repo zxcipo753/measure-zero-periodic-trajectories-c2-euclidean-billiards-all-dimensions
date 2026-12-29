@@ -93,7 +93,9 @@ def flights_and_pencils():
 def rank_patterns():
     runs = 0
     totals = []
+    expected = {6: (1, 33, 239, 231), 7: (1, 14, 56, 56, 1)}
     for q in (6,7):
+        histogram = [0] * q
         pairs=[p for p in combinations(range(q),2) if p[1]-p[0] not in (1,q-1)]
         def pair(a,b):
             return tuple(sorted((a%q,b%q)))
@@ -114,15 +116,21 @@ def rank_patterns():
             bad={p for p,v in zip(pairs,vals) if v}
             omit=min(len(greedy(bad,c)[1]) for c in range(q))
             if q==6 and not twos.issubset(bad):
+                histogram[omit] += 1
                 check(omit<=3, 'period six cut')
             if q==7 and not (twos & bad):
+                histogram[omit] += 1
                 check((omit>3)==(bad==threes), 'seven exceptional pattern')
                 if omit>3:
                     check(greedy(bad,0)==([0,1,2],{3:(0,),4:(0,1),5:(1,2),6:(2,)}),'partners')
                     escape+=1
             runs+=1
+        bins = expected[q]
+        check(tuple(histogram) == bins + (0,) * (q - len(bins)),
+              'minimum omissions over all cuts, period %d' % q)
         totals.append(escape)
     check(totals==[0,1], 'unique exceptional case with full two-flight pairs')
+    check(runs == 16896, 'total masks enumerated')
     return runs
 
 def order_checks():
@@ -146,6 +154,7 @@ def order_checks():
                     if chi(i,r)*chi(r,i):
                         check(e[i]==1 and all(chi(a,i)==1 for a in range(i)),'last crossing')
                         count+=1
+    check(count == 83506, 'crossing incidences')
     return count
 
 def tensor_models():
@@ -230,6 +239,13 @@ def shape_checks():
     return runs
 
 def switch_check():
+    def check_multiplier(h, hp, t):
+        check(h > 0 and hp == t**4*h, 'cosine scaling')
+        for e in (0,1):
+            z = (1-2*e)*t**3*h/hp
+            check(e+t*z == 1-e, 'bit flip')
+        return 2
+
     runs=0
     for m in (2,3,5,7):
         for _ in range(64):
@@ -242,11 +258,22 @@ def switch_check():
             xb=t*t*dot(a,x)
             h=dot(a,a)*c2+dot(a,x)**2
             hp=dot(b,b)*t*t*c2+xb**2
-            check(c2>0 and hp==t**4*h,'cosine scaling')
-            for e in (0,1):
-                z=(1-2*e)*t**3*h/hp
-                check(e+t*z==1-e,'bit flip')
-                runs+=1
+            check(c2>0, 'positive initial cosine square')
+            runs += check_multiplier(h, hp, t)
+
+    # Nonparallel a and b_0 with both tangential components specified.
+    # Compute the terminal cosine and scalar product directly from y.
+    t = F(3,5)
+    a, b0 = (1,0), (0,t)
+    x, y = (F(3,5),0), (F(4,5),F(9,25))
+    ci2, cb2 = 1-dot(x,x), 1-dot(y,y)
+    check(a[0]*b0[1] != a[1]*b0[0], 'nonparallel switch')
+    check(cb2 == t*t*ci2 > 0, 'terminal cosine square')
+    check(dot(b0,y) == t*t*dot(a,x) and dot(b0,b0) == t*t*dot(a,a),
+          'switch scalar identities')
+    h = ci2*dot(a,a) + dot(a,x)**2
+    hp = cb2*dot(b0,b0) + dot(b0,y)**2
+    runs += check_multiplier(h, hp, t)
     return runs
 
 def two_det(u,v):

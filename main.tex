@@ -3,15 +3,17 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
 \usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={All-period contact reduction and measure zero of periodic trajectories for C2 Euclidean billiards in all dimensions},pdfauthor={Qian Peng and Peiwei Wu}}
+\hypersetup{pdftitle={All-period contact reduction and measure zero of periodic trajectories for C² Euclidean billiards in dimensions three and higher},pdfauthor={Qian Peng and Peiwei Wu}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}[section]
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
-\title{All-period contact reduction and measure zero of periodic trajectories for \(C^2\) Euclidean billiards in all dimensions}
-\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\title{All-period contact reduction and measure zero\\
+of periodic trajectories for \(C^2\) Euclidean billiards\\
+in dimensions three and higher}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 29, 2026}
 \begin{document}
 \maketitle
@@ -47,8 +49,11 @@ dimension. In the plane Glutsyuk and Kudryashov \cite{GK} treated
 four impacts for piecewise \(C^4\) walls by a reduction to local analytic billiards.
 Glutsyuk \cite{Gl} used isotropic directions for odd periods on
 algebraic planar mirrors avoiding the two isotropic points at infinity.
-The argument of Appendix~E treats both parities in higher dimension,
-where the null directions form an irreducible quadric.
+For smooth bounded planar domains, Hu, Huang and Zou
+\cite[Theorem~1.1]{HHZ} prove nullity for all periods.
+In dimensions three and higher the null directions form an irreducible
+quadric. Appendix~E adapts the isotropic specialization of Wu and Peng
+\cite[Theorem~A(1)]{Snell} to measured returns of either parity.
 
 For smooth walls the formal path theorem of Peng and Wu \cite{PW}
 applies to the Taylor series of the individual reflections.
@@ -59,10 +64,20 @@ under the formal path theorem. Their subsequent argument
 \cite{Matched} handles arbitrary focusing when the walls admit
 countably many third-order comparison pieces, in particular at
 \(C^{2,1}\) regularity. A continuous Hessian alone supplies no such
-third derivative. We use the separation of products and the lifting
-of individual derivations developed in those works, with proofs in
-Appendix~A. The new issue is how to sum the effects of intervening
-reflections when even a single curvature derivative may be unavailable.
+third derivative.
+
+Our separation of products, lifting of derivations, alternating prefix
+coefficients and construction of formal mirrors follow
+\cite[\S\S4--7]{Matched}. Third derivatives enter that argument twice.
+They make each separate commutator fix its own normal and make the
+terminal shape stationary under an angular variation. Here we retain
+the normal changes and prove that their contributions cancel in the
+sum in (18). For the terminal shape we prove only the projected
+identity (16). Appendices~A and~B give the constructions at this
+regularity, including the real specialization of
+\cite[Lemma~A.2]{PW} in the injective form of \cite[\S8]{Uniform}.
+Appendix~C extends the finite-jet realization of \cite[\S A.4]{PW}
+to compatible infinite jets.
 
 \subsection{Statements and dependence on formal optics}
 Let \(m=d-1\), \(d\ge 3\). Consider a finite regular word of
@@ -165,7 +180,7 @@ many regular reflections and taking a countable union handles any
 first tangency.
 
 Theorems~1--4 are proved here using only classical results.
-The only use of a result from the companion preprint \cite{PW} is in Corollary~1.
+Only Corollary~1 requires the formal path theorem of \cite{PW}.
 In particular, the following smooth realization concerns one orbit.
 A measure-zero theorem for smooth periodic sets alone would allow
 such an orbit.
@@ -399,7 +414,7 @@ weight belongs to \(H_0\). Call these the coefficient lifts.
 
 Use the individual and global Lie spaces of Appendix A enlarged by
 these generators and their lifts. Their lifting, spanning and uniqueness
-proofs are unchanged, since at *other* retained sites the only
+proofs are unchanged, since at \emph{other} retained sites the only
 vertical bracket errors are still the separate commutators (28).
 Write \(\mathfrak{l}^{(i)}\) for the span over \(H\) of horizontals
 and individual lifts at \(i\). It acts horizontally on all other
@@ -695,7 +710,10 @@ coefficients from one label was used.
 
 We need the following consequence for the actual terminal shape
 \(S=S_B\), which belongs to \(H\) by \(D_s n_B=S D_sP_B\),
-the full tangent rank and \(S n_B=0\). For \(a\notin M\),
+the full tangent rank and \(S n_B=0\). For a retained \(a>B\),
+triangularity puts both \(D_sP_B\) and \(D_s n_B\) over
+\(H_{\hat a}\), so solving the same equations puts \(S\) there too.
+For an earlier retained \(a<B\) with \(a\notin M\),
 write the two differential matrices in the expansion (5) at
 \(a\). Equation (14) gives \(N_\nu=S M_\nu\) for every nonconstant
 coefficient. Subtraction gives the same equality for the constant
@@ -726,8 +744,9 @@ of \(S_B\). The extensions in (26) describe the retained labels,
 whereas \(B\) is omitted. To use constancy on the actual fibers we
 will isolate pairs of vectors with genuine first derivatives.
 
-\noindent\emph{Projected derivative lemma.} Let \(i\notin M\) and let \(v\)
-be the vector of a single separate commutator lift at \(i\).
+\noindent\emph{Projected derivative lemma.} Let \(i<B\) be an earlier
+retained index outside \(M\), and let \(v\) be the vector of a single
+separate commutator lift at \(i\).
 Suppose \(\Omega(U_a,v)=0\) for every \(a\in M\). Then
 \[
           (p S)\,(vP_B)=0\qquad(p\in L_B). \tag{16}
@@ -737,7 +756,8 @@ To prove this, set \(y=vP_B\). For \(a\in M\) the columns of
 Thus \(S^\nu y=0\). Also \(v\), in initial phase coordinates,
 is over \(H_{\hat a}\). Indeed its dual row is
 \(2c_i b^t D_sP_i\), where \(b=C_{ilk} n_i\in E_i^d\)
-for the specified individual commutator. In (5) at \(a\ne i\)
+for the specified individual commutator. Since \(i<B\), (7) holds
+at the cut just before \(i\). Thus in (5) at \(a\ne i\)
 the nonconstant coefficient of \(D_sP_i\) consists of columns
 \(e_i(a)Y_a(Z_{a\nu l}^{\uparrow})P_i\) multiplied by \(D_sX_a\).
 Pairing each column with \(b\) gives zero by (6) and the assumed
@@ -750,15 +770,17 @@ Now expand these two vectors in one finite \(H_0\)-independent
 list in \(H_{M^c}\), say \(y=\sum t_j y_j\), \(Sy=\sum t_j z_j\).
 By (15) and disjointness in Section 2, \(S y_j=z_j\) for each
 \(j\), where \emph{both} \(y_j,z_j\) belong to \(H_0^d\).
-Use phase coordinates \((X_B,\eta)\) and localize to pieces with
-\(C^1\) representatives for these vectors. On a fiber of \(X_B\)
+Use phase coordinates \((X_B,\eta)\). Take a common refinement of
+the pieces on which all the finitely many columns \(y_j,z_j\) have
+\(C^1\) representatives and their identities hold. On a fiber of \(X_B\)
 the actual matrix \(S\) is constant. At almost every point of
 each piece, by Fubini and fiberwise density, differentiating the
 equality along that fiber gives \(S\,p y_j=p z_j\) for every
 horizontal \(p\in L_B\). On the other hand the field derivative
 of the same equality gives \((pS)y_j+S\,p y_j=p z_j\). Subtraction
-and linear combination prove (16). Only the \(H_0\) columns
-were differentiated as actual functions.
+gives \((pS)y_j=0\) for every \(j\). Only now do we multiply by the
+measurable coefficients \(t_j\) and sum to obtain (16). The fiber
+derivatives were taken only on the \(H_0\) columns.
 
 \section{The last contributing commutator}
 
@@ -849,13 +871,17 @@ commutator before summing. The last equality uses \(B_r(v,Y)(p)=0\) because \(p\
 This is the exact projection of the intermediate changes. In
 particular no separate vanishing of those changes is required.
 
-The weighted sum on the right is the unweighted sum (18).
+Later retained sites beyond \(B\) have zero terminal tensor by
+triangularity. Summing over the earlier retained sites, the weighted
+sum on the right equals the unweighted sum in (18), since
+\[
+             \sum_r(\chi_{ri}^{\,2}-1)B_r(p,v)(Y)=0 .
+\]
 Indeed for \(r<i\) use (17). At \(r=i\) the term vanishes
 because \(pX_i=0\). For \(r>i\) an undetermined index has
 \(B_r=0\) by maximality, and a determined index with zero form
 has \(B_r=0\) by (10). At a switching index the weight is one
-by Section 7. Later retained sites beyond \(B\) also have zero
-terminal tensor. This proves the equality of sums.
+by Section 7.
 
 Equation (9) now gives \(\alpha_B(W)=0\) whenever
 \(\alpha_i(W)=0\). This is determination, the desired contradiction.
@@ -918,9 +944,11 @@ Thus \(H_B=t^4 H_i\), \(z=\epsilon_i/t\) and
                      \tau_B=(1-2e_i)\tau_i
                           \quad\text{on type }i .
 \]
-On all other types \(\tau_B\) is zero. Since the types span and
+This calculation applies separately to every \(i\in M\).
+For every retained \(i\notin M\), the restriction of \(\tau_B\)
+to \(\mathfrak l^{(i)}\) is zero. Since the types span and
 all other retained forms vanish on each type, this proves (2)
-at the next cut by changing exactly the bits of \(M\). The
+at the next cut by changing the bits of \(M\) simultaneously. The
 induction proves (1) and (2). In particular on the full Lie space
 \[
              \tau_B=\sum_i (e_{B+}(i)-e_{B-}(i))\,\tau_i . \tag{19}
@@ -928,7 +956,10 @@ induction proves (1) and (2). In particular on the full Lie space
 
 \appendix
 \section{The measured lifting construction}
-The construction has three steps. Jointly nonsingular position pairs
+We adapt the transverse product argument of \cite[\S3]{Uniform}
+and the projected remainder and lifting arguments of
+\cite[\S\S4--5]{Matched}. The proof has three steps.
+Jointly nonsingular position pairs
 separate products of measurable functions. A quadratic estimate then
 isolates the part of an individual commutator that is visible at the
 output of a triangular calculation. Finally, a focal determinant
@@ -1170,15 +1201,24 @@ We give the details, in particular the step across gaps of measured sets.
 On a positive restriction fix the dimension of each common kernel
 \(K_i(x)\) of \(L_i\) almost everywhere on the fiber \(X_i=x\),
 maximizing the sum of the dimensions under further positive restrictions.
-These kernels are measurable by the integrated Gram matrix. Up to null
-sets they can only increase on restriction, so the maximization is
-valid. On almost every fiber no vector outside \(K_i\) is killed on a
+These kernels are measurable by the integrated Gram matrix. On any
+further positive restriction the old kernels are contained in the
+new ones on almost every surviving fiber. Strict inclusion on a
+positive set of such fibers would increase the sum after restricting
+over that set and fixing the finitely many dimensions again. Thus the
+kernels persist almost everywhere on the surviving fibers.
+On almost every fiber no vector outside \(K_i\) is killed on a
 positive subfiber. Otherwise choose an extra perpendicular unit vector
 and restrict to its zero subfiber, using the compact selection argument
 of Lemma A.2 after Lusin restriction of the kernel frames.
 
-Expand the finite list of entries of \(DU_i\) in an individual basis
-beginning with 1 as
+For the expansions below choose the independent lists locally by
+the reductions in the proof of Lemma~A.2. On each resulting phase
+piece every individual coefficient at \(i\) is a single function
+of \(x=X_i\). The kernels persist on these pieces, whereas a basis
+chosen in the ultrafilter field need not remain independent on an
+arbitrary restriction. Expand the entries of \(DU_i\) in such a
+local list beginning with 1 as
 \(A_{i0}+\sum_{\nu>0}h_{i\nu}A_{i\nu}\), with individual \(C^1\)
 coefficients on pieces. The first identity in (21) is polynomial,
 affine in each of the matrices \(DU_i\) separately, since indices in
@@ -1439,6 +1479,9 @@ a one-form that vanishes on generators need not vanish on their brackets.
 
 \section{Formal graph restriction and real specialization}
 
+With the alternating prefix coefficients of \cite[\S6]{Matched}
+now established in (19), we follow the formal mirror construction
+of \cite[\S7]{Matched}.
 We first integrate the possibly noncommuting derivations in a
 fixed order. This produces more parameters than a line has. We then
 impose a graph condition separately at each retained occurrence,
@@ -1549,7 +1592,10 @@ incidence, reflection and closing identities persist by the ring map.
 The formal intersections are the intended ones by transversality.
 
 \paragraph{Real coefficients.}
-It remains to pass from the ordered field \(H\) to real formal series.
+The specialization in \cite[Lemma~A.2]{PW} preserves finitely many
+strict signs by a ring homomorphism. Following \cite[\S8]{Uniform},
+we embed the underlying field of a differential subfield into
+\(\mathbb R\), preserving the designated signs.
 Embed the parameter series in an iterated Laurent series field ordered
 by successive positive infinitesimals. Use the differential subfield
 over \(\mathbb Q\) generated by the finitely many entries of these
@@ -1604,6 +1650,11 @@ The initial and final oriented lines agree. Their action equals
 at the real center. This completes the proof of Theorem~1. \(\square\)
 
 \section{Realization on a bounded smooth table}
+The obstacle construction in \cite[\S A.4]{PW} realizes prescribed
+finite jets. Here we need one infinite jet at each distinct vertex,
+common to all visits there. We first prove this compatibility, then
+realize all orders at once.
+
 \begin{proof}[Proof of Theorem~2]
 Fix the partition of the visits into equal vertices on
 a positive piece before applying Theorem 1. Use one graph chart
@@ -1801,6 +1852,13 @@ This construction concerns one first differential. It supplies
 neither higher-order identity nor a positive-measure periodic family.
 
 \section{Algebraic mirrors and an unrestricted reflection}
+The allowance of one arbitrary contact, the condition on the leading
+forms and the specialization at a generic isotropic line come from
+Wu and Peng \cite[Theorem~A(1) and \S\S1--2]{Snell}. Here only the
+prescribed visits of the measured family must lie on the algebraic
+hypersurfaces. We work before real specialization and recover the
+unrestricted contact last, as the intersection of two known lines.
+
 \begin{proof}[Proof of Theorem~4]
 Work at one period, choosing the exceptional occurrence
 and the list entry at every other occurrence, a countable choice.
@@ -1895,7 +1953,16 @@ next step. Thus \(L\) embeds in \(k'((t))\), where a square has
 even valuation. The valuation of \(T\) is one. This contradicts
 \(\rho\in L\) and proves the asserted nullity. \end{proof}
 
-The restriction at infinity matters for this proof. For the sphere
+If one assumes the formal path theorem \cite[Theorem~B]{PW},
+\cite[Theorem~11.3]{Uniform} also gives nullity without the condition
+at infinity. Indeed, fix the prescribed patches on a positive piece.
+By density and full position rank, their tangent planes agree almost
+everywhere there with those of the wall. Using these smooth patches
+as local mirrors therefore preserves the marked reflections. Designate
+only the unrestricted visit in the pair test of that theorem. There
+are then no pairs to test.
+
+The restriction at infinity matters for the direct proof. For the sphere
 \(|P|^2=1\), the line polynomial has leading coefficient \(T\).
 At an isotropic line it loses a root to infinity. The argument
 that \emph{all} branches lift to regular affine points then fails.
@@ -1927,6 +1994,11 @@ A.~Glutsyuk and Y.~Kudryashov, No planar billiard possesses an open
 set of quadrilateral trajectories, \emph{J. Mod. Dyn.} \textbf{6}
 (2012), no.~3, 287--326. \doi{10.3934/jmd.2012.6.287}.
 
+\bibitem{HHZ}
+H.~Hu, L.-H.~Huang and W.~Zou, \emph{Ivrii's conjecture and the
+two-term Weyl law in the plane}, preprint (2026).
+\href{https://arxiv.org/abs/2612.30032}{arXiv:2612.30032}.
+
 \bibitem{Ivrii}
 V.~Ya.~Ivrii, Second term of the spectral asymptotic expansion of the
 Laplace--Beltrami operator on manifolds with boundary,
@@ -1943,6 +2015,12 @@ Zenodo (2026). \doi{10.5281/zenodo.25514663}.
 Ya.~B.~Vorobets, On the measure of the set of periodic points of the
 billiard, \emph{Math. Notes} \textbf{55} (1994), no.~5, 455--460.
 \doi{10.1007/BF02110371}.
+
+\bibitem{Snell}
+P.~Wu and Q.~Peng, \emph{Finite-Order Nondegeneracy and Measure-Zero
+Periodic Trajectories for Algebraic, Polyhedral, and Concentric
+Transmission Billiards}, preprint, Zenodo (2026).
+\doi{10.5281/zenodo.25227524}.
 
 \bibitem{Uniform}
 P.~Wu and Q.~Peng, \emph{Uniform Finite Regularity for Ivrii's Conjecture on Bounded Euclidean Billiards}, preprint, Zenodo (2026).
